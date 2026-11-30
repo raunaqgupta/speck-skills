@@ -24,7 +24,7 @@ The caller (user or parent skill) provides:
 
 1. **Vault path** — absolute path to the Obsidian vault root. If invoked directly without one, delegate to [[create-vault]] to resolve or create it.
 2. **Constraint statement** — a short declarative sentence stating the requirement, sentence-case (capitalize only the first word and proper nouns/acronyms): `AI access is via MCP`, `Web-based, hosted or on-prem`. Used as the filename. Phrase it as a requirement ("X must Y" / "X is Z"), never as a design description.
-3. **Applies to** — one or more `[[wiki links]]` to the functional notes (entities, jobs, performers, workflows, or surfaces) this constraint binds. Required — a constraint that applies to nothing isn't a constraint; if the caller can't name what it binds, it isn't ready to be written yet.
+3. **Applies to** — `[[wiki links]]` to the functional notes (entities, jobs, performers, workflows, or surfaces) this constraint binds. The notes don't have to exist yet — link them anyway. If what it binds hasn't been modeled at all, the commitment can still be captured now with `applies_to` filled in later; a refinement pass (see `speck`) flags a constraint that still binds nothing.
 4. **Boundary statement** — 1–3 sentences stating what must hold, as a requirement rather than a design decision. The notes it applies to stay implementation-free; this is where that vocabulary lives instead.
 5. **Rationale** — 1 or more sentences: why this constraint exists, the need or decision behind it.
 6. *(Optional)* **Research** — `[[wiki link]]` to the research note(s) in `research/` whose findings this constraint rests on. Linked from the Rationale, not repeated in it.
@@ -65,7 +65,7 @@ applies_to:
 Rules for filling it in:
 
 - **`tags`** is always `[constraint]`. Never omit.
-- **`applies_to`** — one or more `[[wiki links]]`. Never empty; never `applies_to: []`.
+- **`applies_to`** — `[[wiki links]]`, written or not. If nothing can be named yet, omit the key rather than writing `applies_to: []`, and say so in the report.
 - **Filename** — the constraint statement itself, sentence-case: `AI access is via MCP.md`, `Web auth supports external identity providers.md`. Never a generic label like `Auth Constraint.md` — the filename should be readable as the requirement on its own.
 - **Boundary statement** — a requirement, not a design. "Auth must be able to delegate to a team's own identity provider" is a constraint; "we'll use NextAuth with an OIDC provider" is an implementation detail that belongs in `code/`, not the model. If you find yourself naming a specific product or library, check whether the model note should stay one level more abstract.
 - **Rationale** — the reason, in a sentence or two. If a research note holds the evidence, link it here rather than copying its findings in; the link is what lets someone questioning the constraint later find out why it exists. If the rationale cites evidence that has no research note yet, flag it — that's a candidate for [[create-research]].
@@ -74,6 +74,6 @@ Rules for filling it in:
 
 ### 3. Report
 
-Print the path written, the notes it applies to, the research note its Rationale links (if any), and any unresolved `[[wikilinks]]` (notes that don't yet exist — candidates for the relevant `create-*`/`model-*` skill). If a linked research note's `informs` doesn't list this constraint yet, offer to add it so the link runs both ways.
+Print the path written, the notes it applies to (or that it binds nothing yet), the research note its Rationale links (if any), and any unresolved `[[wikilinks]]` (notes that don't yet exist — candidates for the relevant `create-*`/`model-*` skill, or for a refinement pass to resolve). If a linked research note's `informs` doesn't list this constraint yet, offer to add it so the link runs both ways.
 
 The canonical `Templates/Constraint.md` body lives in [[create-vault]]'s Reference section — it's the single source of truth, so it isn't duplicated here.

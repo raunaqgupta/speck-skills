@@ -1,5 +1,5 @@
 {
   "name": "speck",
-  "description": "Define connected entities, jobs, performers, surfaces, workflows, constraints, and research in an Obsidian vault.",
+  "description": "Define connected research, entities, jobs, performers, surfaces, workflows, and constraints in an Obsidian vault.",
   "author": { "name": "Raunaq Gupta" }
 }

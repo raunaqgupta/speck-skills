@@ -26,7 +26,7 @@ The caller (user or parent skill) provides:
 3. **Kind** — `product` (serves the end user directly, human-facing) or `service` (serves other clients or surfaces — an API, an integration point).
 4. **Boundary description** — 2–3 sentences: what this surface is responsible for, and — if it has consumers other than the end user — the job it does for them.
 5. **Not responsible for** — 1 or more bullets naming adjacent concerns this surface explicitly does *not* own, each with a one-line pointer to whichever surface or note does own it. Every surface needs at least one of these once a second surface exists to be confused with — a lone surface in a vault may have nothing to exclude yet.
-6. **Provides** — 1 or more bullets, each `[[Job]] — for <performer>`, naming which jobs this surface delivers to which performer. A surface with nothing here isn't providing anything yet — check whether it's actually needed.
+6. **Provides** — bullets, each `[[Job]] — for <performer>`, naming which jobs this surface delivers to which performer. The jobs and performers don't have to exist as notes yet — link them anyway, and a refinement pass (see `speck`) resolves them. If they haven't been named at all yet, Provides can be filled in later; a surface that still provides nothing by then is worth questioning.
 7. *(Optional)* **Consumes** / **Consumed by** — `[[wiki links]]` to other surfaces this one calls, or is called by. Omit both if this surface only serves end users directly.
 
 If any required input is missing, ask the user before writing.
@@ -71,11 +71,11 @@ Rules for filling it in:
 - **Filename** — the surface's own name, title-case noun phrase: `Speck Web App.md`, `MCP Server.md`. Not a generic label like `Web Surface.md`.
 - **Boundary description** — a functional boundary, not an implementation commitment, and not a record of the research behind it. "The AI-facing integration surface" is a boundary; "runs on Fastify over WebSockets" is an implementation detail that belongs in `code/` or a constraint bound to this note, not the boundary prose itself.
 - **Not responsible for** — only list concerns a reader might actually attribute to this surface by mistake. Point at the surface or note that actually owns each one.
-- **Provides** — every entry names a real job (`[[wiki link]]`) and the performer it's delivered to. Don't invent a job here — if the job doesn't exist yet, note it as unresolved and flag it as a candidate for `model-jobs`.
+- **Provides** — every entry names a job (`[[wiki link]]`) and the performer it's delivered to. Name jobs the product actually serves, not ones invented to fill the list. If the job's note isn't written yet, link it anyway, note it as unresolved, and optionally offer `model-jobs`.
 - **Don't overwrite** — if the file already exists, stop and ask the user whether to replace, merge, or skip.
 
 ### 3. Report
 
-Print the path written, the jobs it provides (and to which performers), what it's explicitly not responsible for, and any unresolved `[[wikilinks]]` (jobs or performers that don't yet exist — candidates for `model-jobs` or `model-performers`).
+Print the path written, the jobs it provides (and to which performers), what it's explicitly not responsible for, and any unresolved `[[wikilinks]]` (jobs or performers that don't yet exist — candidates for `model-jobs` or `model-performers`, or for a refinement pass to resolve).
 
 The canonical `Templates/Surface.md` body lives in [[create-vault]]'s Reference section — it's the single source of truth, so it isn't duplicated here.

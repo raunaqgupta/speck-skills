@@ -1,6 +1,6 @@
 ---
 name: model-surfaces
-description: Model the delivery surfaces of a product — the distinct human- or client-facing boundaries through which the product is actually reached (a web app, a CLI, an API, an MCP server) — by creating one Markdown note per surface inside an Obsidian vault's `surfaces/` folder. Each note states what that surface is and isn't responsible for and which jobs it delivers to which performers, keeping implementation vocabulary (deployment, protocol, hosting) out — that belongs in a constraint bound to the surface instead. Use this skill when the user is scoping how many distinct ways the product will actually be delivered or accessed: "we'll have a web app and an API", "what are the surfaces here?", "does the CLI count as its own surface?". Like entities/jobs/performers/workflows and unlike constraints, a product's surfaces are usually a small, fixed set decided together, early — propose them as a batch, not one at a time. Needs jobs and performers to already exist (a surface's Provides section names both); needed before workflows are modeled (every workflow note links to the surface it belongs to).
+description: Model the delivery surfaces of a product — the distinct human- or client-facing boundaries through which the product is actually reached (a web app, a CLI, an API, an MCP server) — by creating one Markdown note per surface inside an Obsidian vault's `surfaces/` folder. Each note states what that surface is and isn't responsible for and which jobs it delivers to which performers, keeping implementation vocabulary (deployment, protocol, hosting) out — that belongs in a constraint bound to the surface instead. Use this skill when the user is scoping how many distinct ways the product will actually be delivered or accessed: "we'll have a web app and an API", "what are the surfaces here?", "does the CLI count as its own surface?". Like entities/jobs/performers/workflows and unlike constraints, a product's surfaces are usually a small, fixed set decided together, early — propose them as a batch, not one at a time. Usually modeled after jobs and performers (a surface's Provides section names both) and before workflows (every workflow note cites a surface), though any of them can be written first and linked later.
 ---
 
 # Surface Modeling
@@ -23,7 +23,7 @@ Trigger this skill when the user is scoping how the product is actually delivere
 - "Who's responsible for X — the app or the API?"
 - Jobs and performers exist, and workflows are about to be modeled but nothing says which surface each one happens on.
 
-Do **not** trigger to brainstorm surfaces speculatively before any jobs exist — a surface's `## Provides` section names real jobs and performers; with nothing to provide yet, there's nothing to propose. Offer to run [[model-jobs]] and [[model-performers]] first if they're missing. Do **not** use this for implementation commitments (deployment mode, protocol, hosting) — those are constraints bound to a surface via `applies_to`, not part of the surface note itself; see [[model-constraints]]. Do **not** use it to record why a surface was chosen either — that evidence is a research note that `informs` the surface; see [[model-research]].
+Do **not** trigger to brainstorm surfaces with no idea what they'd deliver — a surface's `## Provides` section names jobs and performers, so there should at least be jobs in mind, even if their notes aren't written yet. Do **not** use this for implementation commitments (deployment mode, protocol, hosting) — those are constraints bound to a surface via `applies_to`, not part of the surface note itself; see [[model-constraints]]. Do **not** use it to record why a surface was chosen either — that evidence is a research note that `informs` the surface; see [[model-research]].
 
 ## Workflow
 
@@ -33,11 +33,11 @@ Delegate to [[create-vault]] with no path (unless the user named one). It resolv
 
 ### 2. Check for existing jobs and performers
 
-Read the vault's `jobs/` and `performers/` folders, and `research/` if present — a research note that `informs` a job or performer may already have settled how that job is reached ("customers want to script this" is a case for an API surface). A surface's `## Provides` section exists to name real jobs delivered to real performers — if neither folder has content yet, surfaces have nothing to reference. Offer to run [[model-jobs]] and [[model-performers]] first rather than proposing surfaces with empty or speculative Provides sections.
+Read the vault's `jobs/` and `performers/` folders, and `research/` if present — a research note that `informs` a job or performer may already have settled how that job is reached ("customers want to script this" is a case for an API surface). A surface's `## Provides` section names jobs delivered to performers — if neither folder has content yet, name the jobs and performers the product evidently serves anyway, link them as unresolved links, and optionally offer [[model-jobs]] and [[model-performers]]. A refinement pass (see `speck`) resolves them once they're written.
 
 ### 3. Propose the surface set before writing
 
-Read the confirmed jobs and performers and draft one surface per distinct delivery boundary. A few rules:
+Read the jobs and performers (written or named so far) and draft one surface per distinct delivery boundary. A few rules:
 
 - **Default to few.** Most products have one or two surfaces (a web app; a web app plus an API). More than three is unusual — check whether some are really the same surface reached different ways rather than genuinely separate boundaries.
 - **Split on audience and protocol, not on screen or feature.** "The web app" is one surface even if it has many pages; "the API" is a different surface because a fundamentally different kind of client reaches it, not because it does different things.
@@ -71,7 +71,7 @@ Call it once per surface, passing:
 
 List the files. Offer next steps:
 
-- Model the workflows that happen on each surface next via [[model-workflows]] — every workflow note cites the surface it belongs to, so surfaces should exist before workflows do.
+- Model the workflows that happen on each surface next via [[model-workflows]] — every workflow note cites the surface it happens on, which is why surfaces usually come first.
 - Cross-check: does every job with more than one performer path have a surface for each path? A job only ever cited from one surface's Provides section, when the model shows two performers reaching it differently, is a sign a surface is missing.
 - Cross-check: do any two surfaces' Not Responsible For sections leave a gap — a capability neither claims and neither explicitly defers?
 - Cross-check: if a surface exists because of an investigation (client interviews, an integration survey), is there a research note that `informs` it? If not, offer [[model-research]].

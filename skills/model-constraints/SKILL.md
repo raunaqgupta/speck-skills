@@ -34,18 +34,18 @@ Delegate to [[create-vault]] with no path (unless the user named one). It resolv
 
 ### 2. Identify what the constraint binds
 
-A constraint with nothing to bind isn't ready to be written. Check whether the notes it would apply to already exist:
+Check which notes the constraint would apply to, and whether they exist yet. None of this blocks writing it:
 
-- If the entity/job/performer/workflow/surface notes it binds already exist, proceed.
-- If the decision came out of an investigation, check `research/` for the note that holds it. If there's none and the evidence is worth keeping, offer to capture it first via [[model-research]], so the constraint's Rationale can link to it rather than restate it.
-- If they don't exist yet, either offer to model them first via the relevant skill, or write the constraint with an unresolved `[[wikilink]]` if the user wants to capture the commitment now and fill in the binding later — flag it as unresolved either way, don't silently guess.
+- If the entity/job/performer/workflow/surface notes it binds already exist, link them.
+- If the decision came out of an investigation, check `research/` for the note that holds it. If there's none and the evidence is worth keeping, offer to capture it via [[model-research]], so the constraint's Rationale can link to it rather than restate it.
+- If they don't exist yet, link them anyway as unresolved `[[wikilinks]]`, optionally offering to model them via the relevant skill. If what it binds hasn't been modeled at all, the commitment can still be captured now with `applies_to` filled in later — flag it either way, don't silently guess. A refinement pass (see `speck`) resolves the links.
 
 ### 3. Propose the constraint(s) before writing
 
 Like research and unlike the other layers, this is usually a proposal of one or two constraints, not a full-vault batch:
 
 - **State it as a requirement, not a design.** "Auth must delegate to a team's own identity provider" is a constraint. "We'll use NextAuth with a generic OIDC provider" is an implementation detail for `code/`, not the model — if the proposed statement names a specific product, library, or vendor, push it back up one level of abstraction before proposing it.
-- **Name every note it applies to.** A constraint binds one or more functional notes via `applies_to`; if you can't name at least one, it isn't ready.
+- **Name every note it applies to.** A constraint binds functional notes via `applies_to`, written or not. If none can be named yet, say so; a constraint that still binds nothing by the next refinement pass is worth questioning.
 - **Check for an existing constraint covering the same ground** before proposing a new one — read `constraints/` first. Two constraints that both bind the same note and say related things are a sign one should be extended instead of duplicated.
 
 For each candidate, present:
@@ -65,7 +65,7 @@ Call it once per constraint, passing:
 
 - Vault path
 - Constraint statement (sentence-case requirement, used as the filename)
-- Applies to (one or more `[[wiki links]]`)
+- Applies to (`[[wiki links]]`, which may point at notes not written yet)
 - Boundary statement (1–3 sentences)
 - Rationale, and the research note it rests on, if any
 - Implications, if any
@@ -82,7 +82,7 @@ List the files. Offer next steps:
 
 - **One constraint per file, stated as a requirement.** Not "how we'll build it" — what must hold regardless of how.
 - **Filename is the statement.** `AI access is via MCP.md`, not `MCP Constraint.md` — a reader should be able to understand the commitment from the filename alone.
-- **`applies_to` is never empty.** A constraint that doesn't bind anything isn't a constraint yet.
+- **`applies_to` binds it to the model.** Links can point at notes not written yet, or be filled in later — but a constraint that still binds nothing once the model exists isn't constraining anything.
 - **Don't front-load constraints.** It's normal, even expected, for `constraints/` to stay empty or thin until real implementation decisions start getting made. Resist proposing constraints just because the other layers are done.
 - **Link the evidence, don't restate it.** If a constraint rests on research, its Rationale says why in a sentence and links the research note; the findings and sources stay there.
 - **Keep implementation vocabulary here, not in functional notes.** If you catch a job, entity, performer, workflow, or surface note using words like "database," "hash," "websocket," or "heartbeat," that's a sign the commitment belongs in a constraint instead.

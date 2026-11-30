@@ -110,7 +110,7 @@ Print what was created (folders, templates, config files) versus what already ex
 
 ## Reference: the seven templates
 
-Each block below is written verbatim to `<vault>/Templates/<Kind>.md` when that file is missing.
+Each block below is written verbatim to `<vault>/Templates/<Kind>.md` when that file is missing. A `[[ ]]` link placeholder can be filled with a note that doesn't exist yet — Obsidian shows it as an unresolved link — or deleted and filled in later; no note has to wait for the notes it links to.
 
 ### `Templates/Entity.md`
 
@@ -317,5 +317,5 @@ The question `{{title}}` set out to answer.
 
 ## Decision
 
-What was decided as a result, and the [[note]] where it was captured — usually a constraint, or an informed note that changed. Write "No decision yet." and what's still open if nothing has been decided.
+What was decided as a result, and the [[note]] where it was captured — usually a constraint, or an informed note that changed. Write "No decision yet." and what's still open, or that it's kept for later, if nothing has been decided.
 ```

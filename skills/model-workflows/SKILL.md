@@ -33,15 +33,15 @@ Delegate to [[create-vault]] with no path (unless the user named one). It resolv
 
 ### 2. Check for existing jobs, performers, surfaces, and entities
 
-Read the vault's `jobs/`, `performers/`, `surfaces/`, and `entities/` folders if present. For each candidate workflow:
+Read the vault's `jobs/`, `performers/`, `surfaces/`, and `entities/` folders if present, and `research/` — observed behaviour there (where people give up, what they skip) is the best evidence for a workflow's steps. For each candidate workflow:
 
 - If it elaborates an existing job's `## Tasks` sketch, note that job as the anchor.
 - If it's plumbing with no job behind it (auth, session handling, generic navigation chrome), proceed without one — don't force a job link to make the frontmatter look complete.
 - Identify which performer executes it, if the vault has performer notes.
-- Identify which surface it happens on — `create-workflow`'s `surface` field is always present, so this needs a real answer. If a job is reachable through more than one surface (a human via the web app, an AI session via an API), that's a signal for more than one workflow, one per surface, not one workflow trying to cover both.
+- Identify which surface it happens on — `create-workflow`'s `surface` field is expected on every workflow, so this needs a real answer, even if the surface's note isn't written yet. If a job is reachable through more than one surface (a human via the web app, an AI session via an API), that's a signal for more than one workflow, one per surface, not one workflow trying to cover both.
 - Identify which entities its steps will touch, so the `touches` block and transitions are grounded in real fields, not invented ones.
 
-If `surfaces/` doesn't exist yet or doesn't cover the surface this workflow needs, offer to run [[model-surfaces]] first rather than guessing — don't invent a surface note reference that doesn't exist. If none of `jobs/`, `performers/`, or `entities/` exist yet either, workflows can still be modeled speculatively, but flag to the user that the vault is thin and offer to run [[model-entities]] first — a workflow with no entities to transition is hard to make concrete.
+If `surfaces/` doesn't exist yet or doesn't cover the surface this workflow needs, name the surface it evidently happens on and link it anyway, optionally offering [[model-surfaces]]; the same goes for its job, performer, and entities. A refinement pass (see `speck`) resolves any links still unresolved. If none of `jobs/`, `performers/`, or `entities/` exist yet, workflows can still be modeled, but flag to the user that the vault is thin and offer [[model-entities]] — a workflow with no entities to transition is hard to make concrete.
 
 ### 3. Propose the workflow set before writing
 
@@ -83,7 +83,7 @@ List the files. Offer next steps:
 
 - Add workflows for any job whose Tasks sketch still feels too thin
 - Flesh out `*(not yet designed)*` screens once real UI exists — this doesn't require rewriting the workflow, just filling in the Screen column
-- Cross-check: every step's Transition should name a field that actually exists on the target entity's Fields table. Transitions that don't are candidates for revisiting [[model-entities]] first.
+- Cross-check: every step's Transition should name a field that actually exists on the target entity's Fields table. Transitions that don't are candidates for adding the field via [[model-entities]], in a refinement pass if not now.
 - Move on to designing the screens themselves, if the product is ready for that layer
 
 ## Style notes
