@@ -92,6 +92,6 @@ If `job` is set, open that job's note and check its `## Tasks` section. If it do
 
 ### 4. Report
 
-Print the path written, the job and performer linked (or noted as absent), the entities touched, and any unresolved `[[wikilinks]]` (screens or entities referenced that don't exist yet).
+Print the path written, the job and performer linked (or noted as absent), the entities touched, and any unresolved `[[wikilinks]]` (screens or entities referenced that don't exist yet). If the step sequence was shaped by research (usability findings, observed behaviour) that isn't in the vault, flag it as a candidate for [[create-research]] with `informs` pointing at this workflow — the evidence goes there, not into the Notes section.
 
 The canonical `Templates/Workflow.md` body lives in [[create-vault]]'s Reference section — it's the single source of truth, so it isn't duplicated here.

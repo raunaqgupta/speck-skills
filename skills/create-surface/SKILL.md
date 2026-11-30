@@ -15,7 +15,7 @@ Writes one surface note to `<vault>/surfaces/<SurfaceName>.md` with the canonica
 
 Do **not** trigger from cold context where the user hasn't yet identified a vault or agreed on the surface set — that's `model-surfaces`'s job. This skill assumes those decisions are made.
 
-Do **not** use this for implementation commitments (deployment mode, protocol choice, auth mechanism) — that's a [[create-constraint]] note bound to this surface via `applies_to`, not part of the surface note itself. A surface note stays implementation-free, same as entity/job/performer/workflow notes.
+Do **not** use this for implementation commitments (deployment mode, protocol choice, auth mechanism) — that's a [[create-constraint]] note bound to this surface via `applies_to`, not part of the surface note itself. A surface note stays implementation-free, same as entity/job/performer/workflow notes. Likewise, the evidence behind a surface boundary (why the API exists, what clients were found to need) goes in a [[create-research]] note that `informs` this surface, not into the boundary prose.
 
 ## Inputs
 
@@ -69,7 +69,7 @@ Rules for filling it in:
 - **`kind`** — `product` or `service`. A surface with no other clients calling it is almost always `product`; a surface other surfaces or AI clients call into is `service`.
 - **`consumes`** / **`consumed_by`** — omit either key entirely if empty, not `consumes: []`. Most surfaces in a small product have neither.
 - **Filename** — the surface's own name, title-case noun phrase: `Speck Web App.md`, `MCP Server.md`. Not a generic label like `Web Surface.md`.
-- **Boundary description** — a functional boundary, not an implementation commitment. "The AI-facing integration surface" is a boundary; "runs on Fastify over WebSockets" is an implementation detail that belongs in `code/` or a constraint bound to this note, not the boundary prose itself.
+- **Boundary description** — a functional boundary, not an implementation commitment, and not a record of the research behind it. "The AI-facing integration surface" is a boundary; "runs on Fastify over WebSockets" is an implementation detail that belongs in `code/` or a constraint bound to this note, not the boundary prose itself.
 - **Not responsible for** — only list concerns a reader might actually attribute to this surface by mistake. Point at the surface or note that actually owns each one.
 - **Provides** — every entry names a real job (`[[wiki link]]`) and the performer it's delivered to. Don't invent a job here — if the job doesn't exist yet, note it as unresolved and flag it as a candidate for `model-jobs`.
 - **Don't overwrite** — if the file already exists, stop and ask the user whether to replace, merge, or skip.

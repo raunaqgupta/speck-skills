@@ -14,10 +14,12 @@ A personal to-do app where tasks can be captured in the app or by forwarding an 
 | Surfaces | Todo App, Email Capture |
 | Workflows | Sign up; Capture a task; Forward an email as a task; Plan today; Set a reminder |
 | Constraints | Capture works without a connection |
+| Research | When and where people capture tasks |
 
 A few things it shows:
 
 - **A job reached through two surfaces.** *Get a task out of my head* is delivered by both *Todo App* and *Email Capture*, with one workflow on each.
 - **A workflow with no job.** *Sign up* has no `job` key, since signing up isn't something anyone hires the product to do.
 - **Implementation kept in a constraint.** Offline support is a constraint bound to *Todo App* and *Capture a task*, so the surface and workflow notes stay implementation-free.
+- **Research behind a decision.** *When and where people capture tasks* holds the question, findings, and sources that led to offline capture. Its Decision points at the constraint, and the constraint's Rationale links back, so the evidence is one click from the commitment without being copied into it.
 - **Transitions that match entity fields.** Every Transition in the workflow Steps tables names a field or state that exists on the entity's Fields table.

@@ -9,7 +9,7 @@ This skill turns product-delivery conversations into a navigable set of surface 
 
 ## Why this exists
 
-A product is rarely delivered through exactly one door. Even a simple tool might have a web app and a public API; an AI-native one might have a human-facing UI and an MCP server AI clients call into. Without a surface layer, that split either goes undocumented (every workflow silently assumes "the app" without saying which one) or gets smuggled into system/architecture docs that mix functional boundaries with implementation detail. Surface notes hold the functional half — what each door is for and who walks through it — while constraints (see [[model-constraints]]) hold the implementation half — how it's actually built, deployed, or secured.
+A product is rarely delivered through exactly one door. Even a simple tool might have a web app and a public API; an AI-native one might have a human-facing UI and an MCP server AI clients call into. Without a surface layer, that split either goes undocumented (every workflow silently assumes "the app" without saying which one) or gets smuggled into system/architecture docs that mix functional boundaries with implementation detail. Surface notes hold the functional half — what each door is for and who walks through it — while constraints (see [[model-constraints]]) hold the implementation half — how it's actually built, deployed, or secured — and research notes (see [[model-research]]) hold the evidence for either, when a boundary was decided by investigation rather than assumption.
 
 Surfaces also give "not responsible for" a real home. The single most common source of scope confusion in a growing product is two surfaces quietly overlapping — the web app growing an ad-hoc API, the API growing a UI. Naming each surface's boundary explicitly, and what it defers to its neighbor, is what keeps that from happening silently.
 
@@ -23,7 +23,7 @@ Trigger this skill when the user is scoping how the product is actually delivere
 - "Who's responsible for X — the app or the API?"
 - Jobs and performers exist, and workflows are about to be modeled but nothing says which surface each one happens on.
 
-Do **not** trigger to brainstorm surfaces speculatively before any jobs exist — a surface's `## Provides` section names real jobs and performers; with nothing to provide yet, there's nothing to propose. Offer to run [[model-jobs]] and [[model-performers]] first if they're missing. Do **not** use this for implementation commitments (deployment mode, protocol, hosting) — those are constraints bound to a surface via `applies_to`, not part of the surface note itself; see [[model-constraints]].
+Do **not** trigger to brainstorm surfaces speculatively before any jobs exist — a surface's `## Provides` section names real jobs and performers; with nothing to provide yet, there's nothing to propose. Offer to run [[model-jobs]] and [[model-performers]] first if they're missing. Do **not** use this for implementation commitments (deployment mode, protocol, hosting) — those are constraints bound to a surface via `applies_to`, not part of the surface note itself; see [[model-constraints]]. Do **not** use it to record why a surface was chosen either — that evidence is a research note that `informs` the surface; see [[model-research]].
 
 ## Workflow
 
@@ -33,7 +33,7 @@ Delegate to [[create-vault]] with no path (unless the user named one). It resolv
 
 ### 2. Check for existing jobs and performers
 
-Read the vault's `jobs/` and `performers/` folders. A surface's `## Provides` section exists to name real jobs delivered to real performers — if neither folder has content yet, surfaces have nothing to reference. Offer to run [[model-jobs]] and [[model-performers]] first rather than proposing surfaces with empty or speculative Provides sections.
+Read the vault's `jobs/` and `performers/` folders, and `research/` if present — a research note that `informs` a job or performer may already have settled how that job is reached ("customers want to script this" is a case for an API surface). A surface's `## Provides` section exists to name real jobs delivered to real performers — if neither folder has content yet, surfaces have nothing to reference. Offer to run [[model-jobs]] and [[model-performers]] first rather than proposing surfaces with empty or speculative Provides sections.
 
 ### 3. Propose the surface set before writing
 
@@ -74,6 +74,7 @@ List the files. Offer next steps:
 - Model the workflows that happen on each surface next via [[model-workflows]] — every workflow note cites the surface it belongs to, so surfaces should exist before workflows do.
 - Cross-check: does every job with more than one performer path have a surface for each path? A job only ever cited from one surface's Provides section, when the model shows two performers reaching it differently, is a sign a surface is missing.
 - Cross-check: do any two surfaces' Not Responsible For sections leave a gap — a capability neither claims and neither explicitly defers?
+- Cross-check: if a surface exists because of an investigation (client interviews, an integration survey), is there a research note that `informs` it? If not, offer [[model-research]].
 
 ## Style notes
 
