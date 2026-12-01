@@ -21,7 +21,7 @@ The caller (user or parent skill) provides:
 
 1. **Vault path** — absolute path to the Obsidian vault root. If invoked directly without one, delegate to [[create-vault]] to resolve or create it.
 2. **Performer name** — a functional role label, not a personal name. Title-case noun phrase describing the act: `The Planner`, `The Capturer`, `The Collaborator`. Used as the filename.
-3. **Main job** — `[[wiki link]]` to the single job this performer is the executor of. The performer is *defined* by this job, so name it. The job note doesn't have to exist yet: link it anyway, and optionally offer [[create-job]]. If the job genuinely can't be named yet, leave `main_job` out for now; a refinement pass (see `speck`) flags it until it's filled in.
+3. **Main job** — `[[wiki link]]` to the single job this performer is the executor of. The performer is *defined* by this job, so name it. The job note doesn't have to exist yet: link it anyway, and optionally offer [[create-job]]. `main_job` is always required — if the job can't be named, ask the user rather than writing the performer.
 4. **Also performs** — zero or more `[[wiki links]]` to secondary jobs this functional role also executes, written or not. Omit if none.
 5. **Functional definition** — 2–3 sentences describing the act this performer executes, from the functional angle. No demographics, no personal context, no personality. If you find yourself writing "someone who is X type of person," stop and reframe around the act.
 6. **Distinct from** — 2–4 bullets naming adjacent roles that are explicitly NOT this performer, with a one-line explanation of each. Common adjacent roles: buyer, approver, reviewer, manager, delegator, audience, assistant. Only list the ones that are actually present in this product's ecosystem.
@@ -63,7 +63,7 @@ also_performs:
 Rules for filling it in:
 
 - **`tags`** is always `[performer]`. Never omit.
-- **`main_job`** is a single `[[wiki link]]`, which may point at a job not yet written. A performer with two equally primary jobs is a sign they should be two performers — check with the user.
+- **`main_job`** is always present: a single `[[wiki link]]`, which may point at a job not yet written. Never omit it or leave it blank — if the job can't be named, stop and ask the user. A performer with two equally primary jobs is a sign they should be two performers — check with the user.
 - **`also_performs`** — omit the key entirely if empty, not `also_performs: []`.
 - **Filename** — title-case functional role label: `The Planner.md`, `The Collaborator.md`. Never a personal name (`Alex.md`), never a demographic descriptor (`The Millennial.md`).
 - **Functional definition prose** — the test: could you substitute a different individual and have the definition still apply? If yes, it's functional. If it depends on personal traits, reframe.
@@ -72,6 +72,6 @@ Rules for filling it in:
 
 ### 3. Report
 
-Print the path written, the main job linked (or that it's still to be named), any secondary jobs linked, and any unresolved `[[wikilinks]]` (jobs that don't yet exist — candidates for the next call to `model-jobs`, or for a refinement pass to resolve).
+Print the path written, the main job linked (and whether its note exists yet), any secondary jobs linked, and any unresolved `[[wikilinks]]` (jobs that don't yet exist — candidates for the next call to `model-jobs`, or for a refinement pass to resolve).
 
 The canonical `Templates/Performer.md` body lives in [[create-vault]]'s Reference section — it's the single source of truth, so it isn't duplicated here.

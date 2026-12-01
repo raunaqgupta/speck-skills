@@ -35,7 +35,7 @@ Delegate to [[create-vault]] with no path (unless the user named one). It resolv
 
 ### 2. Check for existing jobs
 
-Before proposing performers, check whether the vault has a `jobs/` folder with job notes. A performer is anchored to the job it executes — if job notes don't exist yet, name the job each performer implies anyway and link it as an unresolved link, optionally offering [[model-jobs]]. A refinement pass (see `speck`) resolves them once the jobs are written. Read `research/` too, if present — findings that show different people acting differently on the same job are the strongest evidence for separate performers.
+Before proposing performers, check whether the vault has a `jobs/` folder with job notes. A performer is anchored to the job it executes — if job notes don't exist yet, name the job each performer implies anyway and link it as an unresolved link, optionally offering [[model-jobs]]. A refinement pass (see `speck`) resolves them once the jobs are written. The job note may be missing, but the job itself must be named: if you can't name the main job a performer executes, ask the user rather than proposing or writing that performer. Read `research/` too, if present — findings that show different people acting differently on the same job are the strongest evidence for separate performers.
 
 ### 3. Propose the performer set before writing
 
@@ -64,7 +64,7 @@ Call it once per performer, passing:
 
 - Vault path
 - Performer name (functional role label, title-case noun phrase)
-- Main job (`[[wiki link]]` to the single defining job)
+- Main job (`[[wiki link]]` to the single defining job — always required, even if the job note isn't written yet)
 - Also performs — secondary jobs, if any
 - Functional definition (2–3 sentences describing the act, not the person)
 - Distinct from (2–4 adjacent roles with one-line explanations)
