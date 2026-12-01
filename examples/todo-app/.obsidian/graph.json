@@ -7,6 +7,7 @@
     { "query": "tag:#performer", "color": { "a": 1, "rgb": 11392604 } },
     { "query": "tag:#workflow", "color": { "a": 1, "rgb": 6084188 } },
     { "query": "tag:#surface", "color": { "a": 1, "rgb": 6084269 } },
-    { "query": "tag:#constraint", "color": { "a": 1, "rgb": 6073814 } }
+    { "query": "tag:#constraint", "color": { "a": 1, "rgb": 6073814 } },
+    { "query": "tag:#research", "color": { "a": 1, "rgb": 11361494 } }
   ]
 }

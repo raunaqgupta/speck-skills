@@ -4,7 +4,7 @@ A collection of skills to create, and refine interconnected building blocks to d
 
 Speck skills can be installed with any AI provider, and are best consumed using Obsidian.
 
-![The todo-app example vault open in Obsidian: notes grouped by kind in the file explorer, and the graph view showing how entities, jobs, performers, surfaces, workflows, and constraints link to each other](https://cdn.raunaqgupta.com/github/raunaqgupta/speck-skills/2026-11-17-7d630417-bd51-4add-a05b-c5afbbbd891e.webp)
+![The todo-app example vault open in Obsidian: notes grouped by kind in the file explorer, and the graph view showing how entities, jobs, performers, surfaces, workflows, constraints, and research link to each other](https://cdn.raunaqgupta.com/github/raunaqgupta/speck-skills/2026-11-17-7d630417-bd51-4add-a05b-c5afbbbd891e.webp)
 
 *The [todo-app example](examples/todo-app/) open in Obsidian. Each kind of note gets its own folder and graph color, and the graph view shows how they link together.*
 
@@ -24,7 +24,7 @@ This repo is packaged as a **Claude Code plugin** (`.claude-plugin/plugin.json` 
    /plugin install speck@speck
    ```
    (`<plugin-name>@<marketplace-name>`, both `speck` for this repo's manifests.)
-3. Verify it installed and see all 14 skills registered:
+3. Verify it installed and see all 16 skills registered:
    ```
    /plugin list
    ```
@@ -37,28 +37,29 @@ To update later: `/plugin marketplace update` pulls the latest commit, then rein
 Claude Desktop supports plugins two ways, and this repo only cleanly supports one of them:
 
 - **Plugin marketplace (works as-is).** Add this repo as a marketplace via **Plugins & skills → Add marketplace** (choose GitHub repo or Git URL, pointing at `raunaqgupta/speck-skills`), then install the plugin from it — any individual user can do this from the app, no admin required. An admin can additionally provision it org-wide via the `allowedPluginMarketplaces` managed-config key, which pins it centrally and auto-installs it for everyone; if both exist, the admin-configured entry takes precedence. Either way it uses the same `marketplace.json` as the Claude Code path above, so no repackaging needed.
-- **Per-user skill upload (needs rework first — don't attempt as-is).** Claude.ai/Desktop's own **Settings → Capabilities → Skills** flow lets you zip an individual skill folder and upload it, but it caps the `description` frontmatter field at 200 characters. Every `SKILL.md` in this repo is written for Claude Code, which has no such cap — descriptions here run 600–1,100 characters, tuned for precise auto-triggering. Uploading `skills/<name>/` as-is will fail Claude.ai's validation. Shortening eight descriptions to fit would lose most of the triggering nuance, so this isn't recommended over the marketplace path above.
+- **Per-user skill upload (needs rework first — don't attempt as-is).** Claude.ai/Desktop's own **Settings → Capabilities → Skills** flow lets you zip an individual skill folder and upload it, but it caps the `description` frontmatter field at 200 characters. Every `SKILL.md` in this repo is written for Claude Code, which has no such cap — descriptions here run roughly 600–1,450 characters, tuned for precise auto-triggering. Uploading `skills/<name>/` as-is will fail Claude.ai's validation. Shortening every description to fit would lose most of the triggering nuance, so this isn't recommended over the marketplace path above.
 
 ## Usage
 
 Once installed, use naturally in conversation:
 
-- "I want to build a habit tracker — let's model the whole thing." (entities, jobs, performers, and workflows, in sequence)
+- "I want to build a habit tracker — let's model the whole thing." (any research you bring first, then entities, jobs, performers, surfaces, workflows, and constraints, then refinement passes)
 - "I want to build a habit tracker — let's model the entities." (just this one layer)
 - "What job is this product doing for the user?"
 - "Who actually performs this job?"
 - "Walk through the steps of the login flow as a workflow."
 - "Add a Notification entity to the vault at ~/projects/my-app."
+- "Save the findings from issue #12 as research, and capture the decision as a constraint."
 
 Speck will propose a set, confirm with you, then write the notes.
 
 ## Examples
 
-[`examples/todo-app/`](examples/todo-app/) is a complete vault for a to-do app, with notes for all six layers. See [`examples/README.md`](examples/README.md) for what it covers.
+[`examples/todo-app/`](examples/todo-app/) is a complete vault for a to-do app, with notes for all seven layers. See [`examples/README.md`](examples/README.md) for what it covers.
 
 ## Skills
 
-**`speck`** — Models a whole product in one command, in two passes: first entities, then jobs, then performers, then surfaces, then workflows, then a check for constraints, each layer delegated to its own skill below in dependency order, with a propose-and-confirm round per layer; then a second pass that applies each skill's own cross-checks against the now-complete model — catching gaps like a missing entity field, a thin job sketch that only became visible once workflows made things concrete, a job reachable two ways with only one surface covering it, or implementation vocabulary stranded in a functional note instead of pulled into a constraint. Use for "model this whole product" requests; use a single `model-*` skill directly when you only want one layer.
+**`speck`** — Models a whole product in one command. A forward pass starts from any research you bring, then models entities, jobs, performers, surfaces, workflows, and constraints, each layer delegated to its own skill below with a propose-and-confirm round per layer, and the research's findings used as input throughout. That order is a sensible default, not a requirement: any note can link to notes that don't exist yet. Refinement passes then apply each skill's own cross-checks to the growing model, repeated until they come back clean or you're satisfied — resolving links to notes written since, and catching gaps like a missing entity field, a thin job sketch that only became visible once workflows made things concrete, a job reachable two ways with only one surface covering it, implementation vocabulary stranded in a functional note instead of pulled into a constraint, or a research decision that never became one. Use for "model this whole product" requests; use a single `model-*` skill directly when you only want one layer.
 
 **`model-entities`** — Model the core nouns of a product (User, Task, Project, etc.) as linked entity notes in an Obsidian vault. Each note describes fields, relations, and invariants. Relations use `[[wiki links]]` so the vault becomes a clickable, graph-viewable schema.
 
@@ -66,12 +67,14 @@ Speck will propose a set, confirm with you, then write the notes.
 
 **`model-performers`** — Model the functional roles who execute those jobs — the performer, defined by the act and explicitly separated from adjacent roles (buyer, approver, reviewer), not by demographics.
 
-**`model-surfaces`** — Model the product's delivery surfaces (a web app, an API, an MCP server) as boundary notes — what each is and isn't responsible for, and which jobs it delivers to which performers. Like entities/jobs/performers/workflows and unlike constraints, a product's surfaces are a small, fixed set proposed together, early — needed before workflows, since every workflow note cites the surface it happens on.
+**`model-surfaces`** — Model the product's delivery surfaces (a web app, an API, an MCP server) as boundary notes — what each is and isn't responsible for, and which jobs it delivers to which performers. Like entities/jobs/performers/workflows and unlike constraints, a product's surfaces are a small, fixed set proposed together, early — usually before workflows, since every workflow note cites the surface it happens on.
 
 **`model-workflows`** — Model the concrete interaction sequences (steps, screens, entity-state transitions) that carry out a job — or that stand alone with no job behind them, like routine login. This is the *how*, kept separate from the job's *why*.
 
-**`model-constraints`** — Model implementation commitments (deployment modes, protocol choices, auth mechanisms) as constraint notes, each linked via `applies_to` to the functional notes it binds — keeping that vocabulary out of the entity/job/performer/surface/workflow notes themselves. Unlike the other five layers, constraints are captured reactively, one or a few at a time as real decisions get made, not brainstormed in bulk.
+**`model-constraints`** — Model implementation commitments (deployment modes, protocol choices, auth mechanisms) as constraint notes, each linked via `applies_to` to the functional notes it binds — keeping that vocabulary out of the entity/job/performer/surface/workflow notes themselves. Like research and unlike the other five layers, constraints are captured reactively, one or a few at a time as real decisions get made, not brainstormed in bulk.
 
-**`create-entity`** / **`create-job`** / **`create-performer`** / **`create-surface`** / **`create-workflow`** / **`create-constraint`** — Primitives for writing a single note of each kind. Called by the modeling skills above, or directly when adding one artifact to an existing vault.
+**`model-research`** — Save the research behind the model — the question investigated, findings, sources, and the decision that came out of it — as research notes. Each note is a synthesis that answers one question; raw interview notes and transcripts are cited as sources, not saved as notes. A note can link via `informs` to the entity/job/performer/surface/workflow/constraint notes it bears on, including ones not written yet, or to nothing yet if it's kept for later, and has an optional `source` pointing back at where it started (e.g. a GitHub issue). Evidence lives here; the decision it leads to is captured as a constraint (whose Rationale links back) or as a change to the note it affects. Captured reactively, when an investigation actually happens, and first in `speck` so its findings shape the rest of the model.
 
-**`create-vault`** — Resolves or creates the vault every other skill depends on: finds an already-open, user-named, in-repo, or pre-existing standalone vault, or bootstraps a new one (the six kind folders, all `Templates/*.md` files, `.obsidian/templates.json`, `.obsidian/graph.json` color groups). The single place this logic lives — every other skill delegates here rather than to each other, so none of them implicitly depends on another having run first. Idempotent, and called automatically before any skill's first write — you normally never invoke it directly.
+**`create-entity`** / **`create-job`** / **`create-performer`** / **`create-surface`** / **`create-workflow`** / **`create-constraint`** / **`create-research`** — Primitives for writing a single note of each kind. Called by the modeling skills above, or directly when adding one artifact to an existing vault. A note's links can point at notes that haven't been written yet.
+
+**`create-vault`** — Resolves or creates the vault every other skill depends on: finds an already-open, user-named, in-repo, or pre-existing standalone vault, or bootstraps a new one (the seven kind folders, all `Templates/*.md` files, `.obsidian/templates.json`, `.obsidian/graph.json` color groups). The single place this logic lives — every other skill delegates here rather than to each other, so none of them implicitly depends on another having run first. Idempotent, and called automatically before any skill's first write — you normally never invoke it directly.

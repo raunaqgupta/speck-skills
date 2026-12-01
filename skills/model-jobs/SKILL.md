@@ -21,7 +21,7 @@ Trigger this skill when the user is **planning or validating** a product and the
 - "I want to do a JTBD breakdown of this idea."
 - The user has named entities and now needs to ground them in outcomes.
 
-Do **not** trigger when the user wants to identify who executes the jobs (use [[model-performers]] for that), feature lists, or competitive analysis. JTBD is about *jobs people hire products to do*, not about who the people are. Do **not** require entities to exist before modeling jobs — check for them, but proceed without it if the user wants to sketch jobs speculatively (see step 2).
+Do **not** trigger when the user wants to identify who executes the jobs (use [[model-performers]] for that), feature lists, or competitive analysis. JTBD is about *jobs people hire products to do*, not about who the people are. Do **not** require entities to exist before modeling jobs — check for them, and link the ones each job implies whether or not they're written yet (see step 2).
 
 ## Workflow
 
@@ -29,9 +29,11 @@ Do **not** trigger when the user wants to identify who executes the jobs (use [[
 
 Delegate to [[create-vault]] with no path (unless the user named one). It resolves an already-open or already-resolved vault, finds an existing in-repo or standalone vault, or proposes and creates a new one. Don't duplicate that logic here, and don't look to `model-entities` or any other `model-*` skill for it — `create-vault` is the one place it's written.
 
-### 2. Check for existing entities
+### 2. Check for existing entities and research
 
-Before proposing jobs, check whether the vault has an `entities/` folder with entity notes. Jobs read/create/update entities via `touches` — if entities don't exist yet, offer to run [[model-entities]] first. Proceed without them only if the user wants to sketch jobs speculatively; flag which entities each job implies as unresolved links.
+Before proposing jobs, check whether the vault has an `entities/` folder with entity notes. Jobs read/create/update entities via `touches` — if entities don't exist yet, proceed anyway: link the entities each job implies as unresolved links, and optionally offer [[model-entities]]. A refinement pass (see `speck`) resolves them once the entities are written.
+
+Read `research/` too, if present. Findings there are the best evidence for a job's situation, outcome, and four forces — use them instead of guessing, and say which research note a force came from.
 
 ### 3. Propose the job set before writing
 

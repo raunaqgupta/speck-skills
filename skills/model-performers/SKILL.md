@@ -25,7 +25,7 @@ Trigger this skill when the user is **planning or validating** a product and the
 
 Redirect gently when the user says "personas" but means functional roles — explain the distinction and proceed with performer modeling.
 
-Do **not** trigger for buyer analysis, market segmentation, or org chart mapping. Do **not** trigger when the user wants jobs (use [[model-jobs]]) or entities (use [[model-entities]]). Do **not** conflate the performer with adjacent roles like buyers, approvers, or reviewers — define those separately only if they also have jobs in the vault. Do **not** require jobs to exist before modeling performers — check for them, but proceed without it if the user wants to sketch performers speculatively (see step 2).
+Do **not** trigger for buyer analysis, market segmentation, or org chart mapping. Do **not** trigger when the user wants jobs (use [[model-jobs]]) or entities (use [[model-entities]]). Do **not** conflate the performer with adjacent roles like buyers, approvers, or reviewers — define those separately only if they also have jobs in the vault. Do **not** require jobs to exist before modeling performers — check for them, and link the job each performer executes whether or not it's written yet (see step 2).
 
 ## Workflow
 
@@ -35,11 +35,11 @@ Delegate to [[create-vault]] with no path (unless the user named one). It resolv
 
 ### 2. Check for existing jobs
 
-Before proposing performers, check whether the vault has a `jobs/` folder with job notes. Performers without jobs have nothing to anchor to — if jobs don't exist, offer to run [[model-jobs]] first. Proceed without them only if the user wants to sketch performers speculatively; flag which jobs each performer implies as unresolved links.
+Before proposing performers, check whether the vault has a `jobs/` folder with job notes. A performer is anchored to the job it executes — if job notes don't exist yet, name the job each performer implies anyway and link it as an unresolved link, optionally offering [[model-jobs]]. A refinement pass (see `speck`) resolves them once the jobs are written. The job note may be missing, but the job itself must be named: if you can't name the main job a performer executes, ask the user rather than proposing or writing that performer. Read `research/` too, if present — findings that show different people acting differently on the same job are the strongest evidence for separate performers.
 
 ### 3. Propose the performer set before writing
 
-Read the existing job notes and draft one performer per distinct functional role. A few rules:
+Read the job notes (or the jobs named so far) and draft one performer per distinct functional role. A few rules:
 
 - **One performer per main job** — if two jobs have genuinely different executors, they need separate performers. If the same functional role executes both, one performer with `also_performs` covers it.
 - **Default to fewer** — most products have 2–4 performers. If you're drafting more than five, check whether some are really the same functional role in slightly different contexts.
@@ -64,7 +64,7 @@ Call it once per performer, passing:
 
 - Vault path
 - Performer name (functional role label, title-case noun phrase)
-- Main job (`[[wiki link]]` to the single defining job)
+- Main job (`[[wiki link]]` to the single defining job — always required, even if the job note isn't written yet)
 - Also performs — secondary jobs, if any
 - Functional definition (2–3 sentences describing the act, not the person)
 - Distinct from (2–4 adjacent roles with one-line explanations)

@@ -22,7 +22,7 @@ The caller (user or parent skill) provides:
 1. **Vault path** — absolute path to the Obsidian vault root. If invoked directly without one, delegate to [[create-vault]] to resolve or create it.
 2. **Entity name** — PascalCase singular (`Invoice`, `LineItem`, not `invoices`).
 3. **Prose elaboration** — 1–3 sentences explaining what the entity is, the role it plays, and why it exists. References to other entities with `[[wiki links]]` are encouraged.
-4. **Relations** — grouped by kind (`belongs_to`, `has_one`, `has_many`, `has_many_through`), each a list of `"[[OtherEntity]]"` strings. Any kind can be omitted if empty.
+4. **Relations** — grouped by kind (`belongs_to`, `has_one`, `has_many`, `has_many_through`), each a list of `"[[OtherEntity]]"` strings. Any kind can be omitted if empty. The related entities don't have to exist yet — link them anyway; a refinement pass (see `speck`) resolves any still unresolved.
 5. **Fields** — list of `(name, type, notes)` triples. Include `id`, `created_at`, `updated_at` by default unless the caller says otherwise. Types are conceptual (`string`, `number`, `date`, `boolean`, "one of: a, b, c"), never database-implementation vocabulary — see the Rules below.
 6. *(Optional)* **Relationship notes** — prose for ambiguous role names, optionality, cascade rules.
 7. *(Optional)* **Invariants** — rules that must always hold.
@@ -84,6 +84,6 @@ Rules for filling it in:
 
 ### 3. Report
 
-Print the path written, the relations created, and any unresolved `[[wikilinks]]` (entities referenced that don't exist yet — these are candidates for the next call).
+Print the path written, the relations created, and any unresolved `[[wikilinks]]` (entities referenced that don't exist yet — candidates for the next call, or for a refinement pass to resolve).
 
 The canonical `Templates/Entity.md` body lives in [[create-vault]]'s Reference section — it's the single source of truth, so it isn't duplicated here.

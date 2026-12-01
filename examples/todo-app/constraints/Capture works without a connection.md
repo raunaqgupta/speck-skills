@@ -10,7 +10,7 @@ Capturing a [[Task]] in the [[Todo App]] must succeed with no network connection
 
 ## Rationale
 
-[[Get a task out of my head]] fails if capture ever stalls, and the moments a to-do comes to mind (commuting, travelling, in a basement meeting room) are often the ones with poor connectivity.
+[[Get a task out of my head]] fails if capture ever stalls, and the moments a to-do comes to mind (commuting, travelling, in a basement meeting room) are often the ones with poor connectivity. See [[When and where people capture tasks]].
 
 ## Implications
 

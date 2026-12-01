@@ -5,7 +5,7 @@
     {
       "name": "speck",
       "source": "./",
-      "description": "Define connected jobs, performers, entities, and workflows in an Obsidian vault."
+      "description": "Define connected research, entities, jobs, performers, surfaces, workflows, and constraints in an Obsidian vault."
     }
   ]
 }

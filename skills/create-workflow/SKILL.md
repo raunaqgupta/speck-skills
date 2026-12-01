@@ -21,10 +21,10 @@ The caller (user or parent skill) provides:
 
 1. **Vault path** — absolute path to the Obsidian vault root. If invoked directly without one, delegate to [[create-vault]] to resolve or create it.
 2. **Workflow name** — a verb phrase from the user's voice, used as the filename. Sentence case, no PascalCase: `Capture a task`, `Log in`, `Set a reminder` — same convention as job filenames.
-3. **Surface** — `[[wiki link]]` to the surface this workflow belongs to, matching the `surface` field already on entity, job, and performer notes in this vault.
-4. **Job** *(optional)* — a single `[[wiki link]]` to the job this workflow carries out. Omit entirely if this workflow has no job behind it (routine login, logout, session refresh — interactions that don't pass the JTBD test on their own).
-5. **Performer** *(optional)* — a single `[[wiki link]]` to the performer who executes this workflow. Omit if not yet known or not applicable.
-6. **Entities touched** — grouped by verb: `reads`, `creates`, `updates`, `deletes`. Each a list of `"[[EntityName]]"` strings. Omit a verb-list entirely if empty.
+3. **Surface** — `[[wiki link]]` to the surface this workflow happens on. Workflows are the only notes with a `surface` field; entity, job, and performer notes don't carry one. The surface note doesn't have to exist yet — link it anyway and optionally offer [[create-surface]].
+4. **Job** *(optional)* — a single `[[wiki link]]` to the job this workflow carries out, written or not. Omit entirely if this workflow has no job behind it (routine login, logout, session refresh — interactions that don't pass the JTBD test on their own).
+5. **Performer** *(optional)* — a single `[[wiki link]]` to the performer who executes this workflow, written or not. Omit if not yet known or not applicable.
+6. **Entities touched** — grouped by verb: `reads`, `creates`, `updates`, `deletes`. Each a list of `"[[EntityName]]"` strings, which may point at entities not yet written. Omit a verb-list entirely if empty.
 7. **Prose description** — 1–3 sentences: what this workflow accomplishes, where it starts, where it ends.
 8. **Steps** — an ordered list, each with:
    - **Action** — what the performer does, in plain language.
@@ -78,7 +78,7 @@ Rules for filling it in:
 
 - **`tags`** is always `[workflow]`. Never omit.
 - **Filename** is a sentence-cased verb phrase — `Log in.md`, never `LogIn.md`, never `Login flow.md`.
-- **`surface`** — always present, matching the convention on entity/job/performer notes.
+- **`surface`** — present whenever the surface is known, even if its note isn't written yet. If no surface has been decided at all, omit the key for now and flag it; a refinement pass (see `speck`) fills it in.
 - **`job`** — omit the key entirely (not a blank string) if this workflow has no job behind it. Don't force a job link to make the frontmatter look complete.
 - **`performer`** — omit the key entirely if not yet known.
 - **`touches`** — omit a verb-list (`reads`, `creates`, `updates`, `deletes`) entirely if empty.
@@ -88,10 +88,10 @@ Rules for filling it in:
 
 ### 3. Link back from the job (if one exists)
 
-If `job` is set, open that job's note and check its `## Tasks` section. If it doesn't already reference this workflow, append a line: `See [[Workflow name]] for the detailed step-by-step.` Don't duplicate the step list into the job note — the job's Tasks section stays the lightweight sketch; the workflow is the elaboration. If the job already links to a different workflow, ask before adding a second.
+If `job` is set and its note exists, open that job's note and check its `## Tasks` section. If it doesn't already reference this workflow, append a line: `See [[Workflow name]] for the detailed step-by-step.` Don't duplicate the step list into the job note — the job's Tasks section stays the lightweight sketch; the workflow is the elaboration. If the job already links to a different workflow, ask before adding a second. If the job note isn't written yet, skip this step and say so; a refinement pass adds the line once it exists.
 
 ### 4. Report
 
-Print the path written, the job and performer linked (or noted as absent), the entities touched, and any unresolved `[[wikilinks]]` (screens or entities referenced that don't exist yet).
+Print the path written, the job and performer linked (or noted as absent), the entities touched, and any unresolved `[[wikilinks]]` (the surface, job, performer, screens, or entities referenced that don't exist yet — for a refinement pass to resolve). If the step sequence was shaped by research (usability findings, observed behaviour) that isn't in the vault, flag it as a candidate for [[create-research]] with `informs` pointing at this workflow — the evidence goes there, not into the Notes section.
 
 The canonical `Templates/Workflow.md` body lives in [[create-vault]]'s Reference section — it's the single source of truth, so it isn't duplicated here.

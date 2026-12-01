@@ -31,7 +31,7 @@ Delegate to [[create-vault]] with no path (unless the user named one, in which c
 
 ### 2. Propose the entity set before writing
 
-Read the product description back to yourself and draft a list of 4–8 core entities. Lean toward the smallest set that captures the product's nouns — it's easier to add later than to prune.
+Read the product description back to yourself, along with any notes in `research/` (findings often name the things people actually deal with), and draft a list of 4–8 core entities. Lean toward the smallest set that captures the product's nouns — it's easier to add later than to prune.
 
 Common patterns to consider (use only if they fit):
 - **User / Account / Profile** — almost always present
