@@ -84,6 +84,7 @@ List the files. Offer next steps:
 - Add workflows for any job whose Tasks sketch still feels too thin
 - Flesh out `*(not yet designed)*` screens once real UI exists — this doesn't require rewriting the workflow, just filling in the Screen column
 - Cross-check: every step's Transition should name a field that actually exists on the target entity's Fields table. Transitions that don't are candidates for adding the field via [[model-entities]], in a refinement pass if not now.
+- Cross-check: does any sentence in these notes decide an implementation — where data lives (a device, a browser, an account), what syncs or is copied, which service is used, how something is transported? Judge what it decides, not which words it uses: "the file is saved on this device only" counts. Keep only the behaviour underneath, or remove it; don't move it to a constraint. [[model-constraints]] has the full rule.
 - Move on to designing the screens themselves, if the product is ready for that layer
 
 ## Style notes
@@ -93,4 +94,4 @@ List the files. Offer next steps:
 - A workflow does not need a job. Don't fabricate a situation/outcome/forces just to justify writing one — that's what [[model-jobs]] is for, and forcing plumbing into it produces hollow forces nobody believes.
 - A workflow does not need its screens designed. Leave `*(not yet designed)*` rather than inventing screen names ahead of real design work.
 - Don't invent entity transitions the entity's Fields table doesn't support. If a step needs a field that doesn't exist yet, that's a signal to revisit the entity, not to write a fictional transition.
-- Don't write pixel-level UI spec, copy, or visual design here. This skill stops at the sequence-and-state layer.
+- Don't write pixel-level UI spec, copy, or visual design here. This skill stops at the sequence-and-state layer. Where data is stored, whether it syncs, and how it travels aren't steps either.

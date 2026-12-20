@@ -83,6 +83,7 @@ List the files. Offer next steps:
 - Add jobs they think are missing (especially episodic or emotional ones, which tend to get forgotten)
 - Drill into any job to flesh out tasks or sharpen the forces
 - Cross-check: every entity should be touched by at least one job. Entities no job needs are candidates for deletion.
+- Cross-check: does any sentence in these notes decide an implementation — where data lives (a device, a browser, an account), what syncs or is copied, which service is used, how something is transported? Judge what it decides, not which words it uses: "their files stay on their own computer" counts. Keep only the behaviour underneath, or remove it; don't move it to a constraint. [[model-constraints]] has the full rule.
 - Model the performers who execute these jobs with [[model-performers]] — each performer is defined by their main job and explicitly separated from adjacent roles (buyer, approver, reviewer)
 - Elaborate any job's thin `## Tasks` sketch into a full step sequence with [[model-workflows]] — and use it for job-less plumbing (login, session refresh) too, which has no home in this skill
 - Move on to UI screens or API endpoints — each can cite the job(s) it serves.

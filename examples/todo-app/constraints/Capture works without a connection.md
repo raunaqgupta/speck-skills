@@ -6,7 +6,7 @@ applies_to:
   - "[[Capture a task]]"
 ---
 
-Capturing a [[Task]] in the [[Todo App]] must succeed with no network connection. Tasks captured offline are saved on the device and reach the person's other devices once a connection returns, without the person having to do anything.
+Capturing a [[Task]] in the [[Todo App]] must succeed with no network connection. The person captures the same way whether or not they're connected, and never has to capture a Task a second time once a connection returns.
 
 ## Rationale
 
@@ -14,5 +14,5 @@ Capturing a [[Task]] in the [[Todo App]] must succeed with no network connection
 
 ## Implications
 
-- The app keeps a local copy of the person's Lists so a captured Task can be filed without a round trip.
-- Two devices editing the same Task offline need a defined way to reconcile; capture itself never conflicts because it only creates.
+- Choosing a [[List]] during capture works without a connection too, so a Task can be filed as it's captured.
+- Editing Tasks that already exist is not covered; only capture has to work without a connection.

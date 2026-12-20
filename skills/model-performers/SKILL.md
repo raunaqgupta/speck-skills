@@ -79,6 +79,7 @@ List the files. Offer next steps:
 - Add performers for any jobs that have no executor defined
 - Sharpen any "distinct from" sections where the boundary is still fuzzy
 - Cross-check: every job should have at least one performer as its executor. Jobs with no performer are either support jobs (worth noting) or candidates for removal.
+- Cross-check: does any sentence in these notes decide an implementation — where data lives (a device, a browser, an account), what syncs or is copied, which service is used, how something is transported? Judge what it decides, not which words it uses: "their work is kept on their own computer" counts. Keep only the behaviour underneath, or remove it; don't move it to a constraint. [[model-constraints]] has the full rule.
 - Model the concrete interaction sequences each performer executes with [[model-workflows]] — each can cite the performer it serves and the job it supports.
 
 ## Style notes
