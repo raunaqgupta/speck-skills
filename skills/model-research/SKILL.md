@@ -1,6 +1,6 @@
 ---
 name: model-research
-description: Capture the research behind a product's decisions — the question that was investigated, what was found, where it came from, and what was decided — by creating one Markdown note per piece of research inside an Obsidian vault's `research/` folder, each a synthesis answering one question (raw interview notes and transcripts are cited as sources, not saved as notes), optionally linked via `informs` to the notes (entities, jobs, performers, surfaces, workflows, constraints) it bears on, written or not. Use this skill when an investigation has happened and its findings need to outlive the conversation or issue thread they came from: "save this research to the vault", "we looked into how teams handle SSO — record it", "pull the findings from issue #294 into the model", "why did we decide this? write down the evidence". Also trigger during a review pass to surface research that shaped a note or a constraint but was never written down. Like constraints and unlike entities/jobs/performers/surfaces/workflows, research is captured reactively, one or a few notes at a time as real investigations finish — never brainstormed in bulk. Pairs with every other layer, and most closely with model-constraints: when a research note's Decision sets a requirement the person can observe, a constraint holds it and its Rationale links back. A Decision that picks an implementation (a vendor, a protocol, where data is stored) stays in the research note.
+description: Capture the research behind a product's decisions — the question that was investigated, what was found, where it came from, and what was decided — by creating one Markdown note per piece of research inside an Obsidian vault's `research/` folder, each a synthesis answering one question (raw interview notes and transcripts are cited as sources, not saved as notes), optionally linked via `informs` to the notes (entities, jobs, performers, surfaces, workflows, constraints) it bears on, written or not. Use this skill when an investigation has happened and its findings need to outlive the conversation or issue thread they came from: "save this research to the vault", "we looked into how teams handle SSO — record it", "pull the findings from issue #294 into the model", "why did we decide this? write down the evidence". Also trigger during a review pass to surface research that shaped a note or a constraint but was never written down. Like constraints and unlike entities/jobs/performers/surfaces/workflows, research is captured reactively, one or a few notes at a time as real investigations finish — never brainstormed in bulk. Pairs with every other layer, and most closely with model-constraints: when a research note's Decision sets a requirement the person can observe, a constraint holds it and its Rationale links back. A Decision that picks an implementation (a vendor, a protocol, where data is stored) stays in the research note. Also owns open questions, the ones nobody has investigated yet: record one in the `## Open questions` section of each note it affects, without inventing findings ("record an open question", "we don't know yet whether…", "note that this is still open"), and when it's answered, turn it into a research note and remove it from those notes.
 ---
 
 # Research Modeling
@@ -26,7 +26,36 @@ Trigger this skill when an investigation has happened, or is happening, and its 
 - A constraint is about to be written whose Rationale rests on evidence that isn't in the vault yet — capture the research too, so the constraint can link to it.
 - A review pass (see `speck`'s cross-check) finds a constraint or a functional note whose reasoning cites research that has no note.
 
-Do **not** trigger to save raw material on its own — a single interview's notes, a transcript, a survey export. Those are sources; a research note is the synthesis that answers a question from them, and cites them. Do **not** trigger to record a requirement on its own — that's a constraint via [[model-constraints]], or an edit to the functional note it changes. Do **not** trigger to brainstorm research speculatively ("what should we research?") — a research note needs findings, and findings need an investigation behind them. Open questions nobody has looked into yet can be listed for the user, but they aren't research notes. An empty `research/` folder is a normal state, not a gap to fill preemptively.
+Do **not** trigger to save raw material on its own — a single interview's notes, a transcript, a survey export. Those are sources; a research note is the synthesis that answers a question from them, and cites them. Do **not** trigger to record a requirement on its own — that's a constraint via [[model-constraints]], or an edit to the functional note it changes. Do **not** trigger to brainstorm research speculatively ("what should we research?") — a research note needs findings, and findings need an investigation behind them. A question nobody has looked into yet isn't a research note either: record it as an open question on the notes it affects (see Open questions below). An empty `research/` folder is a normal state, not a gap to fill preemptively.
+
+## Open questions
+
+An open question is something about how the product behaves that nobody has answered yet: "which case files can change which parts of a case?", "should a list name in the subject file the task directly?". It has no findings, so it isn't a research note. It lives in an `## Open questions` section at the end of each entity, job, performer, surface, workflow, or constraint note it affects, so it sits next to the behaviour that depends on it.
+
+### Recording one
+
+Each item is one bullet:
+
+```markdown
+## Open questions
+
+- **<The question, phrased so it can be answered?>** <Why it matters: what in this note depends on the answer.> Tracked in <issue URL>.
+```
+
+- **The question, why it matters, and where it's tracked.** Leave off "Tracked in" if it isn't tracked anywhere. If an investigation has started and its research note says `No decision yet.`, say `Being researched in [[Research note]].` instead of, or as well as, the issue.
+- **No findings, no guessed answers.** Don't write what the answer probably is, and don't change the note's behaviour to match a guess. Something already known goes in the note itself; something learned by investigating goes in a research note.
+- **Behaviour only.** The question must be about what people can do, see, or decide. "Where are case files stored?", "should chats sync?", "which email provider?" are implementation questions: they belong in the code or the implementation issue, not in the vault. If a question mixes the two, keep only the behaviour part ("can the paralegal open a case file with no connection?").
+- **On every note it affects, worded the same.** If the answer would change three notes, the question goes on all three in the same words, so a reader of any of them sees it and a refinement pass can group them. Why it matters can differ per note: say what in *that* note depends on the answer. Write the bullet on notes that already exist; for one that isn't written yet, pass the question to its `create-*` skill when it is.
+- **Edit in place.** Add the section if the note doesn't have one, and append to it if it does. Don't touch the rest of the note, and don't record the question as a line in Notes, Rationale, or another note's prose.
+- Recording a question needs no research note and no confirmation round beyond showing the user the bullet and the notes it goes on.
+
+### Answering one
+
+When a question gets answered, it leaves every note it was on:
+
+- **Answered by an investigation** (an issue thread, interviews, a comparison): write a research note via this skill's workflow below, with the question as its Question and `informs` linking every note that carried it. Apply its Decision the usual way (step 3), then remove the bullet from each of those notes, and the section if it's now empty.
+- **Answered by a plain decision** (the user just decides, with nothing investigated): make the change in the notes it affects and remove the bullet. Don't write a research note with invented findings to make it look investigated.
+- **Dropped** (no longer relevant): remove the bullet, after the user confirms.
 
 ## Workflow
 
@@ -52,6 +81,7 @@ Like constraints, this is usually a proposal of one or two notes, not a full-vau
 - **Separate findings from decisions.** Findings are what the sources showed; the Decision is what was chosen because of them. If the material mixes the two, pull them apart before proposing.
 - **Name the notes it informs, where there are any.** Link the notes it bears on, written or not. If it bears on nothing in the model yet, say so; that's not a reason to hold it back.
 - **Find where the Decision lands, once there is one.** Judge what the decision settles, not how it's worded. If it sets a requirement the person can observe ("capture must work with no connection"), check `constraints/` for a constraint that captures it; if there isn't one, propose it alongside the research note (via [[model-constraints]]), so it doesn't live only in the research. If it's a functional change, check the informed note actually reflects it. If it picks an implementation (storage location, sync, hosting, a vendor, a protocol, a library), it lands here: record it in the Decision, optionally linking the implementation issue, and don't propose a constraint or an edit to another note for it. If it does both, split it, and only the requirement goes further. If nothing's been decided, the Decision says `No decision yet.` and needs no link.
+- **Check whether it answers an open question.** Search the vault for `## Open questions` bullets this research answers. If it does, use that question as the note's Question, put every note carrying the bullet in `informs`, and say in the proposal which bullets will be removed once it's written.
 - **Check for an existing research note covering the same question** before proposing a new one — read `research/` first. New findings on an old question extend that note rather than starting a second.
 
 For each candidate, present:
@@ -76,6 +106,8 @@ Call it once per note, passing:
 - Source, if the research lives somewhere outside the vault (e.g. the GitHub issue URL)
 - Question, Findings, Sources, Decision
 
+Once a note that answers an open question is written, remove that bullet from every note it was on (see Answering one).
+
 If the Decision sets a requirement whose constraint doesn't exist yet, write it via [[create-constraint]] with a Rationale that links back to the research note — so the link runs both ways. Either note can be written first, since each can link to the other before it exists.
 
 ### 5. Show the user what was created
@@ -87,7 +119,9 @@ List the files. Offer next steps:
 - Cross-check: does any constraint's Rationale, or any functional note's prose, cite evidence ("customers told us", "the benchmark showed", a link to an issue) with no research note behind it? That's research worth capturing.
 - Cross-check: does any `informs` or Decision link still point at a note that doesn't exist, at a point where it's expected to? Unresolved links are normal while the model is being built; they're for a refinement pass to resolve (write the note, retarget the link, or drop it), not a reason to hold back.
 - Cross-check: does every note in `informs` actually reflect what the Decision changes for the person? (An implementation choice should *not* show up in them.) A research note that informs a job whose forces still say the opposite is a sign one of them is stale.
-- List any research notes marked "No decision yet" — those are open questions the user may want to come back to.
+- List every open question in the vault: each bullet under an `## Open questions` heading, grouped by question, with the notes it's on and where it's tracked. Add research notes marked "No decision yet", which are questions under investigation.
+- Cross-check: does a research note just written answer an open question on any note? Remove the bullet from every note it was on (see Answering one).
+- Cross-check: is an open question written somewhere other than an `## Open questions` section (a stray "Open question:" line in Notes or prose), stated as an implementation question, or missing why it matters? Offer to move it, drop it, or fill it in.
 - List any research notes that inform nothing yet as "available, not yet applied", so they get reconsidered as the model grows. This isn't a gap: research can be kept for later, and there's no need to push the user to link it.
 
 ## Style notes
@@ -99,4 +133,5 @@ List the files. Offer next steps:
 - **Evidence here, requirement elsewhere.** The research note says what was found and points at the requirement or change it led to; the constraint or the changed note holds that itself.
 - **Implementation choices stop here.** If the investigation picked a vendor, a protocol, or where data is stored, the Decision can say so, and nothing else in the model repeats it.
 - **Keep the original one click away.** When research is pulled in from a GitHub issue or a doc, set `source` so the full thread can still be found.
+- **Open questions go on the notes, not in `research/`.** A question with no investigation behind it is a bullet in the affected notes' `## Open questions` sections; it becomes a research note only once someone has findings.
 - **Don't front-load research.** It's normal for `research/` to stay empty or thin until real investigations happen. Resist writing research notes for questions nobody has looked into.

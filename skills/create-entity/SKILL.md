@@ -26,6 +26,7 @@ The caller (user or parent skill) provides:
 5. **Fields** — list of `(name, type, notes)` triples. Include `id`, `created_at`, `updated_at` by default unless the caller says otherwise. Types are conceptual (`string`, `number`, `date`, `boolean`, "one of: a, b, c"), never database-implementation vocabulary — see the Rules below.
 6. *(Optional)* **Relationship notes** — prose for ambiguous role names, optionality, cascade rules.
 7. *(Optional)* **Invariants** — rules that must always hold.
+8. *(Optional)* **Open questions** — questions about this note's behaviour that nobody has answered yet, each with why it matters here and where it's tracked (an issue URL), if anywhere. Write the question only; never a guessed answer. [[model-research]] owns the rule for open questions.
 
 If any required input is missing, ask the user before writing.
 
@@ -72,6 +73,10 @@ relations:
 ## Invariants
 
 - <Optional. Rules that must always hold. Delete this section if there's nothing to say.>
+
+## Open questions
+
+- **<Optional. A question about this note's behaviour nobody has answered yet?>** <Why it matters here.> Tracked in <issue URL>. Delete the section if there are none.
 ```
 
 Rules for filling it in:
@@ -81,6 +86,7 @@ Rules for filling it in:
 - **Fields table `Type` column is conceptual, never database-implementation vocabulary.** No `UUID` — write `identifier` (the conceptual fact is "uniquely identifies the record," already stated by "Unique identifier" in Notes; the physical format is an implementation decision this skill doesn't make). No `FK -> [[Other]]` rows — that relationship is already fully expressed by the `relations:` block; a Fields table row for it just duplicates a frontmatter entry as a pretend foreign-key column. If a relation's optionality or nuance needs saying, say it in prose in `## Relationship notes`, not as a Fields row. No SQL `enum(...)` syntax — write "one of: a, b, c" instead; the list of valid states is real domain knowledge, the SQL syntax isn't. No `JSON` as a type — write "structured data" or similar; how it's serialized is an implementation choice.
 - **Behaviour, never implementation decisions.** Prose, field notes, relationship notes, and invariants say what the thing is and what's true of it for the person, not where it's kept, whether it syncs, or which service or protocol handles it. "A case file stays on the device that added it" and "a chat isn't synced to the account" are storage and sync decisions even with no technical term in them; "a case file belongs to one case" is behaviour. Judge what a sentence decides, not which words it uses, and don't move it to a constraint instead; it belongs in the code or the implementation issue. [[model-constraints]] has the full rule.
 - **Filename** — PascalCase singular, exact match to the entity name. `Task.md`, never `tasks.md`.
+- **`## Open questions`** — omit the section if there are none. Each bullet is the question in bold, why it matters for this note, and "Tracked in <issue URL>." if it's tracked anywhere. Record what's unknown, not a guess at the answer: don't fill in findings, and don't shape the rest of the note around a likely answer. A question about where data is stored, what syncs, hosting, a vendor, or a protocol doesn't go here; it belongs in the implementation issue.
 - **Don't overwrite** — if `<vault>/entities/<EntityName>.md` already exists, stop and ask the user whether to replace, merge, or skip.
 
 ### 3. Report

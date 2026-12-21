@@ -14,3 +14,7 @@ A personal address the person can forward or send mail to, which turns each mess
 ## Provides
 
 - [[Get a task out of my head]] — for [[The Capturer]]
+
+## Open questions
+
+- **Should a list name in the subject (e.g. "#groceries") file the Task in that List instead of the inbox?** If it should, Email Capture also files Tasks rather than only creating them, which moves its boundary with [[Todo App]]. See step 3 of [[Forward an email as a task]].

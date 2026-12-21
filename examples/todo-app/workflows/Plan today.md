@@ -28,4 +28,7 @@ The Planner builds today's short list from the backlog, deals with yesterday's l
 ## Notes
 
 - Step 5's transition also cancels the Task's scheduled [[Reminder]]s, per the Task invariant.
-- Open question: should the today view warn when more tasks are planned than were completed on a typical day?
+
+## Open questions
+
+- **Should the today view warn when more tasks are planned than were completed on a typical day?** Overplanning is what turns today's list into tomorrow's leftovers (step 2).

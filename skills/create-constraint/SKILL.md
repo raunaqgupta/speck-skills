@@ -31,6 +31,7 @@ The caller (user or parent skill) provides:
 5. **Rationale** — 1 or more sentences: why this constraint exists, the need or decision behind it.
 6. *(Optional)* **Research** — `[[wiki link]]` to the research note(s) in `research/` whose findings this constraint rests on. Linked from the Rationale, not repeated in it.
 7. *(Optional)* **Implications** — bullets of what the constraint rules in or out, in behaviour, for the notes it applies to. Omit the section if there's nothing beyond the boundary statement worth spelling out.
+8. *(Optional)* **Open questions** — questions about this note's behaviour that nobody has answered yet, each with why it matters here and where it's tracked (an issue URL), if anywhere. Write the question only; never a guessed answer. [[model-research]] owns the rule for open questions.
 
 If any required input is missing, ask the user before writing.
 
@@ -62,6 +63,10 @@ applies_to:
 ## Implications
 
 - <What the constraint rules in or out, in behaviour, for the notes it applies to.>
+
+## Open questions
+
+- **<Optional. A question about this note's behaviour nobody has answered yet?>** <Why it matters here.> Tracked in <issue URL>. Delete the section if there are none.
 ```
 
 Rules for filling it in:
@@ -73,6 +78,7 @@ Rules for filling it in:
 - **No implementation decisions anywhere in the note** — filename, boundary statement, Rationale, and Implications alike. Judge what each sentence decides, not which words it uses: "files stay on the device that added them" and "chats aren't synced" are storage and sync decisions in plain language. Implications is where these creep back in: "works without a connection" doesn't license "the app keeps a local copy".
 - **Rationale** — the reason, in a sentence or two. If a research note holds the evidence, link it here rather than copying its findings in; the link is what lets someone questioning the constraint later find out why it exists. If the rationale cites evidence that has no research note yet, flag it — that's a candidate for [[create-research]].
 - **Implications** — omit the whole section (not just leave it empty) if the boundary statement and rationale already say everything worth saying.
+- **`## Open questions`** — omit the section if there are none. Each bullet is the question in bold, why it matters for this note, and "Tracked in <issue URL>." if it's tracked anywhere. Record what's unknown, not a guess at the answer: don't fill in findings, and don't shape the rest of the note around a likely answer. A question about where data is stored, what syncs, hosting, a vendor, or a protocol doesn't go here; it belongs in the implementation issue.
 - **Don't overwrite** — if the file already exists, stop and ask the user whether to replace, merge, or skip.
 
 ### 3. Report

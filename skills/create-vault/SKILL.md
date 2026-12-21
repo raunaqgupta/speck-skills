@@ -110,7 +110,7 @@ Print what was created (folders, templates, config files) versus what already ex
 
 ## Reference: the seven templates
 
-Each block below is written verbatim to `<vault>/Templates/<Kind>.md` when that file is missing. A `[[ ]]` link placeholder can be filled with a note that doesn't exist yet — Obsidian shows it as an unresolved link — or deleted and filled in later; no note has to wait for the notes it links to.
+Each block below is written verbatim to `<vault>/Templates/<Kind>.md` when that file is missing. Every template except Research ends with an optional `## Open questions` section: questions about the note's behaviour that nobody has answered yet ([[model-research]] owns the rule for them). A research note doesn't need one, since its Decision already says `No decision yet.` when its question is still open. A `[[ ]]` link placeholder can be filled with a note that doesn't exist yet — Obsidian shows it as an unresolved link — or deleted and filled in later; no note has to wait for the notes it links to.
 
 ### `Templates/Entity.md`
 
@@ -147,6 +147,10 @@ A 1–3 sentence prose elaboration on what `{{title}}` is, the role it plays in 
 ## Invariants
 
 - Rules that must always hold. Delete this section if there's nothing to say.
+
+## Open questions
+
+- <Optional. A question about how the product behaves that nobody has answered yet: the question, why it matters for this note, and where it's tracked (an issue URL), if anywhere. Never a guessed answer, and never a storage, sync, hosting, vendor, or protocol question. Delete the section if there are none.>
 ```
 
 ### `Templates/Job.md`
@@ -188,6 +192,10 @@ A 2–4 sentence prose description of `{{title}}`: who's doing it, what they're 
 ## Success criteria
 
 - <Optional. Observable signal the job is done well.>
+
+## Open questions
+
+- <Optional. A question about how the product behaves that nobody has answered yet: the question, why it matters for this note, and where it's tracked (an issue URL), if anywhere. Never a guessed answer, and never a storage, sync, hosting, vendor, or protocol question. Delete the section if there are none.>
 ```
 
 ### `Templates/Performer.md`
@@ -211,6 +219,10 @@ A 2–3 sentence functional definition of `{{title}}`: the act they execute, sta
 ## Context of execution
 
 <The triggering condition that activates this functional role — the situation, not the person.>
+
+## Open questions
+
+- <Optional. A question about how the product behaves that nobody has answered yet: the question, why it matters for this note, and where it's tracked (an issue URL), if anywhere. Never a guessed answer, and never a storage, sync, hosting, vendor, or protocol question. Delete the section if there are none.>
 ```
 
 ### `Templates/Workflow.md`
@@ -244,7 +256,11 @@ A 1–3 sentence prose description of `{{title}}`: what it accomplishes, where i
 
 ## Notes
 
-- Optional. Branching, ordering constraints, or open design questions. Delete if there's nothing to say.
+- Optional. Branching or ordering constraints. Delete if there's nothing to say.
+
+## Open questions
+
+- <Optional. A question about how the product behaves that nobody has answered yet: the question, why it matters for this note, and where it's tracked (an issue URL), if anywhere. Never a guessed answer, and never a storage, sync, hosting, vendor, or protocol question. Delete the section if there are none.>
 ```
 
 ### `Templates/Surface.md`
@@ -269,6 +285,10 @@ A 2–3 sentence description of what `{{title}}` is responsible for: its boundar
 ## Provides
 
 - [[Job sentence]] — for <consumer>
+
+## Open questions
+
+- <Optional. A question about how the product behaves that nobody has answered yet: the question, why it matters for this note, and where it's tracked (an issue URL), if anywhere. Never a guessed answer, and never a storage, sync, hosting, vendor, or protocol question. Delete the section if there are none.>
 ```
 
 ### `Templates/Constraint.md`
@@ -290,6 +310,10 @@ Why this constraint exists — the need or decision behind it.
 ## Implications
 
 - <What the constraint rules in or out, in behaviour, for the notes it applies to. Delete if there's nothing to say.>
+
+## Open questions
+
+- <Optional. A question about how the product behaves that nobody has answered yet: the question, why it matters for this note, and where it's tracked (an issue URL), if anywhere. Never a guessed answer, and never a storage, sync, hosting, vendor, or protocol question. Delete the section if there are none.>
 ```
 
 ### `Templates/Research.md`
