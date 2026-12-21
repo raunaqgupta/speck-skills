@@ -26,4 +26,8 @@ A 1–3 sentence prose description of `{{title}}`: what it accomplishes, where i
 
 ## Notes
 
-- Optional. Branching, ordering constraints, or open design questions. Delete if there's nothing to say.
+- Optional. Branching or ordering constraints. Delete if there's nothing to say.
+
+## Open questions
+
+- <Optional. A question about how the product behaves that nobody has answered yet: the question, why it matters for this note, and where it's tracked (an issue URL), if anywhere. Never a guessed answer, and never a storage, sync, hosting, vendor, or protocol question. Delete the section if there are none.>

@@ -25,4 +25,7 @@ The Capturer forwards or writes an email to their personal inbox address, and it
 ## Notes
 
 - Mail to an address that matches no User is dropped without a reply, so the address can't be probed.
-- Open question: should a list name in the subject (e.g. "#groceries") file the Task directly instead of using the inbox?
+
+## Open questions
+
+- **Should a list name in the subject (e.g. "#groceries") file the Task in that List instead of the inbox?** It decides whether step 3 always creates the Task in the inbox, and whether Email Capture stays limited to creating Tasks or also files them.
