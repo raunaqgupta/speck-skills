@@ -38,3 +38,7 @@ See [[Plan today]] for the detailed step-by-step.
 
 - Most tasks planned for a day are done that day.
 - Overdue tasks are a rare exception, not a standing count.
+
+## Open questions
+
+- **Should the today view warn when more tasks are planned than were completed on a typical day?** The first success criterion depends on the Planner not committing to more than a day holds.
