@@ -281,7 +281,7 @@ applies_to:
   - "[[ ]]"
 ---
 
-A 1–3 sentence statement of the boundary `{{title}}` places on any implementation of this model: what must hold, stated as a requirement rather than a design. The functional notes it applies to stay implementation-free; the implementation commitment lives here.
+A 1–3 sentence statement of what `{{title}}` requires: what must hold for the person using the product, whatever it's built with. Say what they can do, see, or decide, never where data is stored, what syncs, how it's hosted, or which vendor or protocol is used.
 
 ## Rationale
 
@@ -289,7 +289,7 @@ Why this constraint exists — the need or decision behind it.
 
 ## Implications
 
-- <What the constraint rules in or out for the notes it applies to. Delete if there's nothing to say.>
+- <What the constraint rules in or out, in behaviour, for the notes it applies to. Delete if there's nothing to say.>
 ```
 
 ### `Templates/Research.md`
@@ -317,5 +317,5 @@ The question `{{title}}` set out to answer.
 
 ## Decision
 
-What was decided as a result, and the [[note]] where it was captured — usually a constraint, or an informed note that changed. Write "No decision yet." and what's still open, or that it's kept for later, if nothing has been decided.
+What was decided as a result, and the [[note]] where it was captured: a constraint if it set a requirement the person can observe, or an informed note that changed. A choice of implementation (a vendor, a protocol, where data is stored) is recorded only here. Write "No decision yet." and what's still open, or that it's kept for later, if nothing has been decided.
 ```

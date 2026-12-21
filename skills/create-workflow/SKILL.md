@@ -84,6 +84,7 @@ Rules for filling it in:
 - **`touches`** — omit a verb-list (`reads`, `creates`, `updates`, `deletes`) entirely if empty.
 - **Transition column** — write `[[Entity]]: <from> → <to>` when the step changes an entity's state (a field value, not necessarily a full row create/delete). Write `—` for steps that touch no entity state. Don't invent a transition to fill the cell.
 - **Screen column** — write `*(not yet designed)*` rather than skipping the column or fabricating a screen name. A workflow is complete without its screens designed.
+- **Behaviour, never implementation decisions.** Steps and Notes say what the person does, what they see, and which state changes, not where data goes or how it gets there. "The file is saved on this device" and "the chat isn't synced to the account" are storage and sync decisions even with no technical term in them; "the file appears in the case" is behaviour. Judge what a sentence decides, not which words it uses, and don't move it to a constraint instead; it belongs in the code or the implementation issue. [[model-constraints]] has the full rule.
 - **Don't overwrite** — if the workflow file already exists, stop and ask whether to replace, merge, or skip.
 
 ### 3. Link back from the job (if one exists)

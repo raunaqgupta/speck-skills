@@ -20,4 +20,4 @@ The question `{{title}}` set out to answer.
 
 ## Decision
 
-What was decided as a result, and the [[note]] where it was captured — usually a constraint, or an informed note that changed. Write "No decision yet." and what's still open, or that it's kept for later, if nothing has been decided.
+What was decided as a result, and the [[note]] where it was captured: a constraint if it set a requirement the person can observe, or an informed note that changed. A choice of implementation (a vendor, a protocol, where data is stored) is recorded only here. Write "No decision yet." and what's still open, or that it's kept for later, if nothing has been decided.

@@ -92,6 +92,7 @@ Rules for filling it in:
 - **Filename** is sentence-cased verb phrase — `Plan my week.md`, never `PlanMyWeek.md`, never `Weekly planning.md`.
 - **`touches`** — omit a verb-list (`reads`, `creates`, `updates`, `deletes`) entirely if empty, and the whole block if no entities are known yet. Links to entities not yet written are fine.
 - **`forces`** — all four kinds are required entries. Write `"(none identified — revisit after user interviews)"` instead of dropping a force, so the gap is visible. If two or more end up hollow or circular, that's the step 2 screen's job to catch before writing — don't silently write past it here.
+- **Behaviour, never implementation decisions.** The situation, outcome, forces, and tasks are about what the person is trying to do and what they feel, not how the product works. "Files stay on the device" is a storage decision, and "chats aren't synced" a sync decision, even with no technical term in them; the anxiety "I won't know who can see my client's files" is the person's own. Judge what a sentence decides, not which words it uses, and don't move it to a constraint instead; it belongs in the code or the implementation issue. [[model-constraints]] has the full rule.
 - **Don't overwrite** — if the job file already exists, stop and ask whether to replace, merge, or skip.
 
 ### 4. Report

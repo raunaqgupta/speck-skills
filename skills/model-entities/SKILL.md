@@ -69,6 +69,7 @@ After writing, list the files and offer next steps:
 
 - Add more entities they think are missing
 - Drill into any entity to flesh out fields, edge cases, or invariants
+- Cross-check: does any sentence in these notes decide an implementation — where data lives (a device, a browser, an account), what syncs or is copied, which service is used, how something is transported? Judge what it decides, not which words it uses: "stays on the device that added it" counts. Keep only the behaviour underneath, or remove it; don't move it to a constraint. [[model-constraints]] has the full rule.
 - Create an Obsidian canvas linking the entities visually
 - Model the jobs this product does for users with [[model-jobs]] — jobs reference these entities via `[[wiki links]]`
 - Model the performers who execute those jobs with [[model-performers]] — each performer is defined by their main job and explicitly separated from adjacent roles
@@ -85,4 +86,4 @@ If `obsidian-cli` is installed (`command -v obsidian-cli`), it can list and insp
 - PascalCase singular names (`User`, `LineItem`) — not plurals, not snake_case.
 - Link liberally with `[[wiki links]]`. A link to an entity that doesn't exist yet is fine — it appears as an "unresolved" link in Obsidian and signals "we should model this next."
 - Don't invent fields the user hasn't implied. A todo app doesn't need `oauth_provider` unless someone said "sign in with Google."
-- Don't write implementation code, DDL, or ORM models. This skill stops at the conceptual layer.
+- Don't write implementation code, DDL, or ORM models. This skill stops at the conceptual layer: what a thing is, never where it's stored or whether it syncs.

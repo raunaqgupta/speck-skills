@@ -68,6 +68,7 @@ Rules for filling it in:
 - **Filename** — title-case functional role label: `The Planner.md`, `The Collaborator.md`. Never a personal name (`Alex.md`), never a demographic descriptor (`The Millennial.md`).
 - **Functional definition prose** — the test: could you substitute a different individual and have the definition still apply? If yes, it's functional. If it depends on personal traits, reframe.
 - **Distinct from** — only list roles that a reader might confuse with this performer. Don't list every possible role in the ecosystem.
+- **Behaviour, never implementation decisions.** The definition and context say what the performer does and in what situation, not where the product keeps their data, whether it syncs, or what it runs on. Judge what a sentence decides, not which words it uses, and don't move it to a constraint instead; it belongs in the code or the implementation issue. [[model-constraints]] has the full rule.
 - **Don't overwrite** — if the file already exists, stop and ask the user whether to replace, merge, or skip.
 
 ### 3. Report
