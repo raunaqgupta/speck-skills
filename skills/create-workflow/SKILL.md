@@ -30,7 +30,8 @@ The caller (user or parent skill) provides:
    - **Action** — what the performer does, in plain language.
    - **Transition** *(optional)* — the entity-state change this step causes, as `[[Entity]]: <from> → <to>`. Use `—` if the step touches no entity state (e.g. a pure UI affordance like dismissing a modal).
    - **Screen** *(optional)* — `[[wiki link]]` to the screen this step happens on. Leave as `*(not yet designed)*` if no screen exists yet — a workflow does not require its screens to be designed first, and does not require them to ever exist as separate notes.
-9. *(Optional)* **Notes** — branching, ordering constraints, or open design questions.
+9. *(Optional)* **Notes** — branching or ordering constraints. Open questions go in their own section, not here.
+10. *(Optional)* **Open questions** — questions about this note's behaviour that nobody has answered yet, each with why it matters here and where it's tracked (an issue URL), if anywhere. Write the question only; never a guessed answer. [[model-research]] owns the rule for open questions.
 
 If any required input is missing, ask the user before writing.
 
@@ -71,7 +72,11 @@ touches:
 
 ## Notes
 
-- <Optional. Branching, ordering constraints, or open design questions. Delete if there's nothing to say.>
+- <Optional. Branching or ordering constraints. Delete if there's nothing to say.>
+
+## Open questions
+
+- **<Optional. A question about this note's behaviour nobody has answered yet?>** <Why it matters here.> Tracked in <issue URL>. Delete the section if there are none.
 ```
 
 Rules for filling it in:
@@ -85,6 +90,7 @@ Rules for filling it in:
 - **Transition column** — write `[[Entity]]: <from> → <to>` when the step changes an entity's state (a field value, not necessarily a full row create/delete). Write `—` for steps that touch no entity state. Don't invent a transition to fill the cell.
 - **Screen column** — write `*(not yet designed)*` rather than skipping the column or fabricating a screen name. A workflow is complete without its screens designed.
 - **Behaviour, never implementation decisions.** Steps and Notes say what the person does, what they see, and which state changes, not where data goes or how it gets there. "The file is saved on this device" and "the chat isn't synced to the account" are storage and sync decisions even with no technical term in them; "the file appears in the case" is behaviour. Judge what a sentence decides, not which words it uses, and don't move it to a constraint instead; it belongs in the code or the implementation issue. [[model-constraints]] has the full rule.
+- **`## Open questions`** — omit the section if there are none. Each bullet is the question in bold, why it matters for this note, and "Tracked in <issue URL>." if it's tracked anywhere. Record what's unknown, not a guess at the answer: don't fill in findings, and don't shape the rest of the note around a likely answer. A question about where data is stored, what syncs, hosting, a vendor, or a protocol doesn't go here; it belongs in the implementation issue.
 - **Don't overwrite** — if the workflow file already exists, stop and ask whether to replace, merge, or skip.
 
 ### 3. Link back from the job (if one exists)

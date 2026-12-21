@@ -28,6 +28,7 @@ The caller (user or parent skill) provides:
 7. **Prose description** — 2–4 sentences describing who's doing the job, what they're trying to accomplish, and the headline of the switch.
 8. **Tasks** — numbered list of the user-visible steps the user walks through, each ideally mentioning the entity it touches.
 9. *(Optional)* **Success criteria** — observable signals that the job is done well, when not obvious from `outcome`.
+10. *(Optional)* **Open questions** — questions about this note's behaviour that nobody has answered yet, each with why it matters here and where it's tracked (an issue URL), if anywhere. Write the question only; never a guessed answer. [[model-research]] owns the rule for open questions.
 
 If any required input is missing, ask the user before writing.
 
@@ -84,6 +85,10 @@ forces:
 ## Success criteria
 
 - <Optional. Observable signal the job is done well.>
+
+## Open questions
+
+- **<Optional. A question about this note's behaviour nobody has answered yet?>** <Why it matters here.> Tracked in <issue URL>. Delete the section if there are none.
 ```
 
 Rules for filling it in:
@@ -93,6 +98,7 @@ Rules for filling it in:
 - **`touches`** — omit a verb-list (`reads`, `creates`, `updates`, `deletes`) entirely if empty, and the whole block if no entities are known yet. Links to entities not yet written are fine.
 - **`forces`** — all four kinds are required entries. Write `"(none identified — revisit after user interviews)"` instead of dropping a force, so the gap is visible. If two or more end up hollow or circular, that's the step 2 screen's job to catch before writing — don't silently write past it here.
 - **Behaviour, never implementation decisions.** The situation, outcome, forces, and tasks are about what the person is trying to do and what they feel, not how the product works. "Files stay on the device" is a storage decision, and "chats aren't synced" a sync decision, even with no technical term in them; the anxiety "I won't know who can see my client's files" is the person's own. Judge what a sentence decides, not which words it uses, and don't move it to a constraint instead; it belongs in the code or the implementation issue. [[model-constraints]] has the full rule.
+- **`## Open questions`** — omit the section if there are none. Each bullet is the question in bold, why it matters for this note, and "Tracked in <issue URL>." if it's tracked anywhere. Record what's unknown, not a guess at the answer: don't fill in findings, and don't shape the rest of the note around a likely answer. A question about where data is stored, what syncs, hosting, a vendor, or a protocol doesn't go here; it belongs in the implementation issue.
 - **Don't overwrite** — if the job file already exists, stop and ask whether to replace, merge, or skip.
 
 ### 4. Report

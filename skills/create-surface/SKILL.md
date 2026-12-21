@@ -28,6 +28,7 @@ The caller (user or parent skill) provides:
 5. **Not responsible for** — 1 or more bullets naming adjacent concerns this surface explicitly does *not* own, each with a one-line pointer to whichever surface or note does own it. Every surface needs at least one of these once a second surface exists to be confused with — a lone surface in a vault may have nothing to exclude yet.
 6. **Provides** — bullets, each `[[Job]] — for <performer>`, naming which jobs this surface delivers to which performer. The jobs and performers don't have to exist as notes yet — link them anyway, and a refinement pass (see `speck`) resolves them. If they haven't been named at all yet, Provides can be filled in later; a surface that still provides nothing by then is worth questioning.
 7. *(Optional)* **Consumes** / **Consumed by** — `[[wiki links]]` to other surfaces this one calls, or is called by. Omit both if this surface only serves end users directly.
+8. *(Optional)* **Open questions** — questions about this note's behaviour that nobody has answered yet, each with why it matters here and where it's tracked (an issue URL), if anywhere. Write the question only; never a guessed answer. [[model-research]] owns the rule for open questions.
 
 If any required input is missing, ask the user before writing.
 
@@ -61,6 +62,10 @@ consumed_by:
 ## Provides
 
 - [[Job sentence]] — for <performer>
+
+## Open questions
+
+- **<Optional. A question about this note's behaviour nobody has answered yet?>** <Why it matters here.> Tracked in <issue URL>. Delete the section if there are none.
 ```
 
 Rules for filling it in:
@@ -73,6 +78,7 @@ Rules for filling it in:
 - **Behaviour, never implementation decisions** — in the boundary, Not responsible for, and Provides alike. "Case files stay on the device" and "chats aren't synced to the account" are storage and sync decisions even with no technical term in them; "where a paralegal adds and reads case files" is a boundary. Judge what a sentence decides, not which words it uses, and don't move it to a constraint instead; it belongs in the code or the implementation issue. [[model-constraints]] has the full rule.
 - **Not responsible for** — only list concerns a reader might actually attribute to this surface by mistake. Point at the surface or note that actually owns each one.
 - **Provides** — every entry names a job (`[[wiki link]]`) and the performer it's delivered to. Name jobs the product actually serves, not ones invented to fill the list. If the job's note isn't written yet, link it anyway, note it as unresolved, and optionally offer `model-jobs`.
+- **`## Open questions`** — omit the section if there are none. Each bullet is the question in bold, why it matters for this note, and "Tracked in <issue URL>." if it's tracked anywhere. Record what's unknown, not a guess at the answer: don't fill in findings, and don't shape the rest of the note around a likely answer. A question about where data is stored, what syncs, hosting, a vendor, or a protocol doesn't go here; it belongs in the implementation issue.
 - **Don't overwrite** — if the file already exists, stop and ask the user whether to replace, merge, or skip.
 
 ### 3. Report
