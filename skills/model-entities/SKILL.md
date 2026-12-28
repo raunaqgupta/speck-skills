@@ -1,6 +1,6 @@
 ---
 name: model-entities
-description: Model the domain entities (data model / schema / objects) of a product the user is planning to build, by creating one Markdown note per entity inside an Obsidian vault's `entities/` folder. Use this skill whenever the user is brainstorming, scoping, or planning a new product, app, feature, or service and the conversation touches on what "things" the system will have — users, items, records, entities, models, tables, resources, nouns. Trigger even if the user doesn't say "Obsidian" or "data model" explicitly: phrases like "I'm thinking about building…", "let's plan out…", "what entities would this need?", "model this app", "design the schema for…", or any product-planning discussion where naming the core nouns would unblock progress. Skill creates a durable, browsable knowledge graph (each entity links to related entities via `[[wiki links]]`) that the user can iterate on in Obsidian while they design.
+description: Model the domain entities (data model / schema / objects) of a product the user is planning to build or has already built, by creating one Markdown note per entity inside an Obsidian vault's `entities/` folder. Use this skill whenever the user is brainstorming, scoping, or planning a new product, app, feature, or service and the conversation touches on what "things" the system will have — users, items, records, entities, models, tables, resources, nouns. Trigger even if the user doesn't say "Obsidian" or "data model" explicitly: phrases like "I'm thinking about building…", "let's plan out…", "what entities would this need?", "model this app", "design the schema for…", or any product-planning discussion where naming the core nouns would unblock progress. Skill creates a durable, browsable knowledge graph (each entity links to related entities via `[[wiki links]]`) that the user can iterate on in Obsidian while they design.
 ---
 
 # Entity Modeling
@@ -21,7 +21,9 @@ Trigger this skill when the user is **planning** a product and discussing what i
 - "I'm scoping out a CRM, can you help me think through it?"
 - The user has just described a product idea in 2–3 sentences and is about to start implementing.
 
-Do **not** trigger when the user is asking you to write code, generate an ER diagram in another tool, or modify entities in an existing codebase. This skill is for early-stage modeling, not implementation.
+It also works for a product that already exists ("get the entities out of this repo"). Follow "Starting from an existing codebase" in [[speck]] then: it says what to read, how to show where each entity came from, and what to ask.
+
+Do **not** trigger when the user is asking you to write code, generate an ER diagram in another tool, or change entities in an existing codebase. This skill is for modeling, not implementation.
 
 ## Workflow
 
