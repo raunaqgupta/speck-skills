@@ -5,7 +5,7 @@ description: Model the requirements a product must always honor — promises the
 
 # Constraint Modeling
 
-This skill turns product-level requirements into a navigable set of constraint notes in an Obsidian vault. Each note states one thing that must hold for the person using the product, whatever it's built with — "capture works without a connection", "the person chooses when a case's files are sent to the AI" — and links via `applies_to` to the functional notes it binds. A requirement that several entity, job, performer, workflow, or surface notes must all honor gets one note of its own, instead of being restated, slightly differently, in each of them.
+This skill turns product-level requirements into a navigable set of constraint notes in an Obsidian vault. Each note states, as a list of rules, what must hold for the person using the product, whatever it's built with — "capture works without a connection", "the person chooses when a case's files are sent to the AI" — and links via `applies_to` to the functional notes it binds. A requirement that several entity, job, performer, workflow, or surface notes must all honor gets one note of its own, instead of being restated, slightly differently, in each of them.
 
 A constraint is not a home for implementation decisions. Nothing in the model is. See [The model records behaviour, never implementation](#the-model-records-behaviour-never-implementation) below.
 
@@ -75,12 +75,14 @@ Check which notes the constraint would apply to, and whether they exist yet. Non
 
 Like research and unlike the other layers, this is usually a proposal of one or two constraints, not a full-vault batch:
 
-- **State a requirement the person can observe, not a design.** "Members sign in with their organization's account" is a constraint. "Auth delegates to the customer's identity provider" and "we'll use NextAuth with a generic OIDC provider" are implementation decisions at two levels of detail, and neither belongs in the model. Run the test above on the statement, the rationale, and every implication before proposing it.
+- **State a requirement the person can observe, not a design.** "Members sign in with their organization's account" is a constraint. "Auth delegates to the customer's identity provider" and "we'll use NextAuth with a generic OIDC provider" are implementation decisions at two levels of detail, and neither belongs in the model. Run the test above on the filename, every rule, every line nested below one, and the rationale before proposing it.
 - **Name every note it applies to.** A constraint binds functional notes via `applies_to`, written or not. If none can be named yet, say so; a constraint that still binds nothing by the next refinement pass is worth questioning.
-- **Check for an existing constraint covering the same ground** before proposing a new one — read `constraints/` first. Two constraints that both bind the same note and say related things are a sign one should be extended instead of duplicated.
+- **Check for an existing constraint covering the same ground** before proposing a new one — read `constraints/` first. Two constraints that both bind the same note and say related things are a sign one should be extended instead of duplicated. To extend one, follow "Adding to an existing constraint" in [[create-constraint]]; if it's in the older shape (an opening paragraph and Implications), that means offering to move it to a Rules list and changing nothing without a yes.
+- **Group main rules by reason.** Rules belong in one constraint only if they share a reason, because a constraint has one Rationale. Otherwise propose separate constraints.
 
 For each candidate, present:
 - The constraint statement (filename)
+- The main rules, with what follows from each nested below it
 - What it applies to
 - A one-line rationale, and the research note it rests on, if any
 
@@ -90,16 +92,15 @@ Present the list (even if it's a single constraint) and confirm before writing f
 
 ### 4. Create one constraint at a time via `/create-constraint`
 
-For each confirmed constraint, delegate the file-writing to the [[create-constraint]] skill. That skill owns the canonical artifact shape (frontmatter `tags: [constraint]` + `applies_to`, boundary statement, Rationale with an optional link to its research, optional Implications), delegates vault prerequisites (`constraints/` folder, `Templates/Constraint.md`, `.obsidian/templates.json`, graph color group) to [[create-vault]], and refuses to overwrite existing files. **Do not rewrite that template inline here.**
+For each confirmed constraint, delegate the file-writing to the [[create-constraint]] skill. That skill owns the canonical artifact shape (frontmatter `tags: [constraint]` + `applies_to`, a Rules list with what follows from each rule nested below it, Rationale with an optional link to its research), delegates vault prerequisites (`constraints/` folder, `Templates/Constraint.md`, `.obsidian/templates.json`, graph color group) to [[create-vault]], and refuses to overwrite existing files. **Do not rewrite that template inline here.**
 
 Call it once per constraint, passing:
 
 - Vault path
 - Constraint statement (sentence-case requirement, used as the filename)
 - Applies to (`[[wiki links]]`, which may point at notes not written yet)
-- Boundary statement (1–3 sentences)
+- Rules: the main rules, each with what follows from it, if anything
 - Rationale, and the research note it rests on, if any
-- Implications, if any
 
 ### 5. Show the user what was created
 
@@ -111,7 +112,7 @@ List the files. Offer next steps:
 
 ## Style notes
 
-- **One constraint per file, stated as a requirement.** Not "how we'll build it" — what must hold for the person using the product, regardless of how.
+- **One constraint per file, stated as requirements that share a reason.** Often that's a single main rule. Not "how we'll build it" — what must hold for the person using the product, regardless of how.
 - **Filename is the statement.** `Capture works without a connection.md`, not `Offline Constraint.md` — a reader should be able to understand the requirement from the filename alone.
 - **`applies_to` binds it to the model.** Links can point at notes not written yet, or be filled in later — but a constraint that still binds nothing once the model exists isn't constraining anything.
 - **Don't front-load constraints.** It's normal, even expected, for `constraints/` to stay empty or thin until real requirements start getting settled. Resist proposing constraints just because the other layers are done.
