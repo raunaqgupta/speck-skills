@@ -151,10 +151,10 @@ With each layer's proposal, ask about what the code can't settle for that layer:
 - a limit, a default, or a special case that may be deliberate or may just be how it was written
 - something built that nobody can reach
 
-Say what the product does today, what's unclear, and what the answer would change in the notes. Ask only what would change a note, the most important first. Don't settle it by picking the likelier reading, and don't write a suspected mistake into a note as if it were meant.
+Say what the product does today, what's unclear, and what the answer would change in the notes. Ask only what would change a note, the most important first. Ask in the words of someone using the product: a term from the code or the files it reads ("tag", "manifest", "queue") needs replacing or explaining, or the user can't answer. Don't settle it by picking the likelier reading, and don't write a suspected mistake into a note as if it were meant.
 
 - **Answered: it's meant.** Write it into the note.
-- **Answered: it's a mistake.** Write what's meant into the note, and list the difference for the user as something to fix in the code. Don't change the code.
+- **Answered: it's a mistake, or it isn't wanted anymore.** Write what's meant into the note, leave out what isn't wanted, and list the difference for the user as something to fix in the code. Don't change the code. Then check what else in the proposal rested on it, and ask about anything that no longer has an answer.
 - **Not answered.** Leave the behaviour in question out of the note's text and put the question under `## Open questions` on every note it affects, per [[model-research]]. Saying what the product does today is fine there, because it's known; saying what was probably meant isn't.
 
 Skip-confirmation mode doesn't answer questions. Show them, and record the unanswered ones as open questions.
@@ -177,7 +177,7 @@ Nearly everything in a codebase is implementation, so [[model-constraints]]' rul
 
 ### Report
 
-Add to step 9: which part of the product was modeled and which parts weren't, the version that was read, and the differences the user called mistakes. Offer to file those as issues.
+Add to step 9: which part of the product was modeled and which parts weren't, the version that was read, and every difference between the notes and the code that came from the user's answers. Offer to file those as issues.
 
 ## Rules
 
