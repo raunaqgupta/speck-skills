@@ -45,6 +45,8 @@ Once installed, use naturally in conversation:
 
 - "I want to build a habit tracker — let's model the whole thing." (any research you bring first, then entities, jobs, performers, surfaces, workflows, and constraints, then refinement passes)
 - "I want to build a habit tracker — let's model the entities." (just this one layer)
+- "Start a model from this codebase." (reads the code, README, docs, and issues, then proposes the same layers)
+- "Model just the booking part of this repo for now."
 - "What job is this product doing for the user?"
 - "Who actually performs this job?"
 - "Walk through the steps of the login flow as a workflow."
@@ -53,6 +55,10 @@ Once installed, use naturally in conversation:
 - "We don't know yet which case files can change which parts of a case. Record that as an open question."
 
 Speck will propose a set, confirm with you, then write the notes.
+
+### Starting from an existing codebase
+
+A product that's already built can get its first model from its code. Speck reads the code and what documents it, and proposes notes one layer at a time, saying what each one came from. Code shows what a product does, not what it was meant to do or who it's for, so Speck asks you about anything that looks unclear or like a mistake, and about the jobs people hire the product for and who does them. Questions you can't answer yet are kept as open questions on the notes they affect. You can start with one part of the product and add the rest later.
 
 ## Examples
 
@@ -64,7 +70,7 @@ The model records behaviour: what people can do, see, and decide. Implementation
 
 A question nobody has answered yet isn't a layer of its own. It's recorded in an `## Open questions` section on the entity, job, performer, surface, workflow, or constraint notes it affects, so it sits next to the behaviour that depends on it.
 
-**`speck`** — Models a whole product in one command. A forward pass starts from any research you bring, then models entities, jobs, performers, surfaces, workflows, and constraints, each layer delegated to its own skill below with a propose-and-confirm round per layer, and the research's findings used as input throughout. That order is a sensible default, not a requirement: any note can link to notes that don't exist yet. Refinement passes then apply each skill's own cross-checks to the growing model, repeated until they come back clean or you're satisfied — resolving links to notes written since, and catching gaps like a missing entity field, a thin job sketch that only became visible once workflows made things concrete, a job reachable two ways with only one surface covering it, an implementation decision recorded anywhere in the model (where data is stored, what syncs, a vendor, a protocol), or a requirement from research that never became a constraint. Each pass also lists every open question with the notes it affects. Use for "model this whole product" requests; use a single `model-*` skill directly when you only want one layer.
+**`speck`** — Models a whole product in one command, from an idea or from an existing codebase. A forward pass starts from any research you bring, then models entities, jobs, performers, surfaces, workflows, and constraints, each layer delegated to its own skill below with a propose-and-confirm round per layer, and the research's findings used as input throughout. That order is a sensible default, not a requirement: any note can link to notes that don't exist yet. Refinement passes then apply each skill's own cross-checks to the growing model, repeated until they come back clean or you're satisfied — resolving links to notes written since, and catching gaps like a missing entity field, a thin job sketch that only became visible once workflows made things concrete, a job reachable two ways with only one surface covering it, an implementation decision recorded anywhere in the model (where data is stored, what syncs, a vendor, a protocol), or a requirement from research that never became a constraint. Each pass also lists every open question with the notes it affects. Use for "model this whole product" requests; use a single `model-*` skill directly when you only want one layer.
 
 **`model-entities`** — Model the core nouns of a product (User, Task, Project, etc.) as linked entity notes in an Obsidian vault. Each note describes fields, relations, and invariants. Relations use `[[wiki links]]` so the vault becomes a clickable, graph-viewable schema.
 
