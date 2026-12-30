@@ -301,15 +301,15 @@ applies_to:
   - "[[ ]]"
 ---
 
-A 1–3 sentence statement of what `{{title}}` requires: what must hold for the person using the product, whatever it's built with. Say what they can do, see, or decide, never where data is stored, what syncs, how it's hosted, or which vendor or protocol is used.
+## Rules
+
+- <A main rule of `{{title}}`: what must hold for the person using the product, whatever it's built with. Say what they can do, see, or decide, never where data is stored, what syncs, how it's hosted, or which vendor or protocol is used.>
+  - <Optional. What follows from that rule: what it rules in or out, in behaviour. Delete if there's nothing to say.>
+- <Optional. Another main rule that exists for the same reason. A rule with a different reason is a separate constraint.>
 
 ## Rationale
 
-Why this constraint exists — the need or decision behind it.
-
-## Implications
-
-- <What the constraint rules in or out, in behaviour, for the notes it applies to. Delete if there's nothing to say.>
+Why these rules exist — the need or decision behind them.
 
 ## Open questions
 
